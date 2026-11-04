@@ -1,0 +1,5 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="VK_UI3.Views.Download.DownloadsList">
+    <TextBlock Text="DownloadsList" Margin="16" Opacity="0.65" />
+</UserControl>

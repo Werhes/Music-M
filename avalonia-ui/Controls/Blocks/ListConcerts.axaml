@@ -1,0 +1,18 @@
+﻿<UserControl
+    x:Class="VK_UI3.Controls.Blocks.ListConcerts"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:custom="using:VK_UI3.Controls"
+    xmlns:customV="using:VK_UI3.Views.Controls"
+    Margin="0,0,0,0">
+
+    <UserControl.Resources>
+        <DataTemplate x:Key="default">
+            <custom:ConcertControl />
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid x:Name="gridCh" Height="Auto">
+        <customV:UniversalControl x:Name="myControl" />
+    </Grid>
+</UserControl>

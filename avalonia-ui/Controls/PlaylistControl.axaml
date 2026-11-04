@@ -1,0 +1,155 @@
+﻿<UserControl
+    x:Class="VK_UI3.Controls.PlaylistControl"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:compat="using:VK_UI3.Compat"
+    xmlns:anim="using:VK_UI3.Helpers.Animations"
+    xmlns:customFlyout="using:VK_UI3.Views.Controls"
+    Width="200"
+    Height="260"
+    Margin="3,0,4,6"
+    PointerEntered="UserControl_PointerEntered"
+    PointerExited="UserControl_PointerExited"
+    PointerPressed="UserControl_PointerPressed">
+
+    <UserControl.ContextFlyout>
+        <customFlyout:CustomFlyout x:Name="flyOutm">
+            <MenuItem
+                x:Name="AddRemove"
+                Click="AddRemove_Click"
+                Header="Добавить к себе">
+                <MenuItem.Icon>
+                    <compat:SymbolIcon Symbol="Add" />
+                </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem
+                x:Name="editAlbum"
+                Click="editAlbum_Click"
+                Header="Редактировать">
+                <MenuItem.Icon>
+                    <compat:SymbolIcon Symbol="Edit" />
+                </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem
+                x:Name="DeleteAlbum"
+                Click="DeleteAlbum_Click"
+                Header="Удалить">
+                <MenuItem.Icon>
+                    <compat:SymbolIcon Symbol="Delete" />
+                </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem x:Name="GenerateAlbum" Click="GenerateAlbum_Click" Header="Сгенерировать плейлист">
+                <MenuItem.Icon>
+                    <compat:FontIcon FontSize="16" Glyph="&#xF133;" />
+                </MenuItem.Icon>
+            </MenuItem>
+
+            <MenuItem Header="Отправить">
+                <MenuItem.Icon>
+                    <compat:FontIcon Glyph="&#xE72D;" />
+                </MenuItem.Icon>
+                <MenuItem x:Name="ShareFriendsList" Click="ShareFriendsList_Click" Header="Список друзей">
+                    <MenuItem.Icon>
+                        <compat:FontIcon Glyph="&#xE902;" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem x:Name="ShareDialogsList" Click="ShareDialogsList_Click" Header="Список диалогов">
+                    <MenuItem.Icon>
+                        <compat:FontIcon Glyph="&#xE8F2;" />
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+
+            <MenuItem x:Name="CreatePostItem" Header="Создать пост">
+                <MenuItem.Icon>
+                    <compat:FontIcon Glyph="&#xE723;" />
+                </MenuItem.Icon>
+            </MenuItem>
+        </customFlyout:CustomFlyout>
+    </UserControl.ContextFlyout>
+
+    <Border Background="{DynamicResource LayerOnAccentAcrylicFillColorDefaultBrush}" CornerRadius="8">
+        <StackPanel Padding="10">
+            <Border
+                Width="180"
+                Height="180"
+                Background="{DynamicResource LayerOnAccentAcrylicFillColorDefaultBrush}"
+                CornerRadius="8"
+                ClipToBounds="True">
+                <Grid>
+                    <compat:FontIcon Glyph="&#xE90B;" HorizontalAlignment="Center" VerticalAlignment="Center" />
+
+                    <Grid x:Name="fadeOp" Background="{DynamicResource LayerOnAccentAcrylicFillColorDefaultBrush}" Opacity="0">
+                        <anim:GridImagesCustom x:Name="GridThumbs">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                        </anim:GridImagesCustom>
+                    </Grid>
+
+                    <Grid Padding="10">
+                        <Border
+                            x:Name="btnGrid"
+                            Width="50"
+                            Height="50"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Bottom"
+                            Background="{DynamicResource SystemControlBackgroundAltMediumHighBrush}"
+                            CornerRadius="100"
+                            Opacity="0">
+                            <Button
+                                Width="50"
+                                Height="50"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Click="Button_Click"
+                                CornerRadius="50"
+                                Opacity="1">
+                                <compat:FontIcon
+                                    x:Name="PlayPause"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Glyph="&#xF5B0;" />
+                            </Button>
+                        </Border>
+                    </Grid>
+
+                    <Border
+                        x:Name="gridTextYear"
+                        VerticalAlignment="Bottom"
+                        HorizontalAlignment="Left"
+                        Padding="10"
+                        CornerRadius="6"
+                        Margin="4"
+                        Background="{DynamicResource AcrylicBackgroundFillColorDefaultBrush}">
+                        <TextBlock x:Name="TextYear" FontFamily="{DynamicResource VKSansMedium}" FontSize="14">2024</TextBlock>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <StackPanel HorizontalAlignment="Left" Orientation="Vertical">
+                <TextBlock
+                    x:Name="Title"
+                    MaxHeight="20"
+                    Margin="0,8,0,4"
+                    FontFamily="{DynamicResource VKSansMedium}"
+                    FontSize="14"
+                    TextTrimming="CharacterEllipsis"
+                    TextWrapping="Wrap" />
+                <TextBlock
+                    x:Name="Subtitle"
+                    MaxHeight="40"
+                    FontFamily="{DynamicResource VKSansRegular}"
+                    FontSize="12"
+                    Opacity="0.6"
+                    TextTrimming="CharacterEllipsis"
+                    TextWrapping="Wrap" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

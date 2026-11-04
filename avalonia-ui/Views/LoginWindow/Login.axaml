@@ -1,0 +1,30 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="VK_UI3.Views.LoginWindow.Login">
+    <Panel>
+        <Border Background="#18000000" />
+        <StackPanel x:Name="LoginForm" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14" Width="360">
+            <Image Width="56" Height="56" HorizontalAlignment="Center"
+                   Source="/Assets/StoreLogo.scale-400.png" />
+            <TextBlock FontSize="26" FontWeight="SemiBold" Text="Music M"
+                       HorizontalAlignment="Center"
+                       FontFamily="{DynamicResource VKSansDemiBold}" />
+            <TextBlock Text="Войдите в аккаунт VK, чтобы слушать музыку."
+                       TextWrapping="Wrap" Opacity="0.65"
+                       HorizontalAlignment="Center" TextAlignment="Center" />
+            <TextBox x:Name="LoginBox" Watermark="Логин / телефон" Height="36" KeyDown="LoginBox_KeyDown" />
+            <TextBlock x:Name="errorTextBlock" Foreground="#FFFF6B6B" TextWrapping="Wrap" IsVisible="False" />
+            <Button x:Name="LoginButton" Content="Войти" HorizontalAlignment="Stretch"
+                    Height="36" Click="LoginButton_Click" />
+            <Button x:Name="SkipButton" Content="Пропустить / открыть плеер"
+                    HorizontalAlignment="Stretch" Height="36"
+                    Click="SkipButton_Click" Opacity="0.85" />
+        </StackPanel>
+        <ContentControl x:Name="LoginFrame"
+                        IsVisible="False"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        HorizontalContentAlignment="Stretch"
+                        VerticalContentAlignment="Stretch" />
+    </Panel>
+</UserControl>

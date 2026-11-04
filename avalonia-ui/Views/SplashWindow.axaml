@@ -1,0 +1,25 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="VK_UI3.Views.SplashWindow"
+        Title="Music M"
+        Width="420"
+        Height="280"
+        WindowStartupLocation="CenterScreen"
+        CanResize="False"
+        SystemDecorations="None"
+        TransparencyLevelHint="Mica"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        Icon="/Assets/icon.ico">
+    <Border CornerRadius="12" ClipToBounds="True" Background="#CC1F1F1F">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="16">
+            <Image Width="72" Height="72" Source="/Assets/StoreLogo.scale-400.png" />
+            <TextBlock HorizontalAlignment="Center"
+                       FontSize="28"
+                       FontWeight="SemiBold"
+                       Text="Music M" />
+            <ProgressBar IsIndeterminate="True" Width="160" Height="3" />
+        </StackPanel>
+    </Border>
+</Window>

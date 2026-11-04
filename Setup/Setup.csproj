@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -17,7 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\SetupLib\SetupLib.csproj" />
+    <ProjectReference Include="..\winui3\SetupLib\SetupLib.csproj" />
   </ItemGroup>
 
 </Project>

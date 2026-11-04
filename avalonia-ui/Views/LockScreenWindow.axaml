@@ -1,0 +1,7 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="VK_UI3.Views.LockScreenWindow"
+        Title="LockScreenWindow"
+        Width="480" Height="360">
+    <TextBlock Text="LockScreenWindow" Margin="24" Opacity="0.7" />
+</Window>

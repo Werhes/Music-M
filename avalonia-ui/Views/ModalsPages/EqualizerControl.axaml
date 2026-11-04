@@ -1,0 +1,25 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="VK_UI3.Views.ModalsPages.EqualizerControl">
+    <ScrollViewer>
+        <StackPanel Margin="16" Spacing="8">
+            <TextBlock FontSize="18" Text="Эквалайзер" />
+            <ToggleSwitch x:Name="EnableSwitch" OnContent="Вкл" OffContent="Выкл" IsChecked="True" />
+            <Slider x:Name="Slider30Hz" Minimum="-12" Maximum="12" />
+            <Slider x:Name="Slider60Hz" Minimum="-12" Maximum="12" />
+            <Slider x:Name="Slider80Hz" Minimum="-12" Maximum="12" />
+            <Slider x:Name="Slider120Hz" Minimum="-12" Maximum="12" />
+            <Slider x:Name="Slider250Hz" Minimum="-12" Maximum="12" />
+            <Slider x:Name="Slider400Hz" Minimum="-12" Maximum="12" />
+            <Slider x:Name="Slider600Hz" Minimum="-12" Maximum="12" />
+            <Slider x:Name="Slider1kHz" Minimum="-12" Maximum="12" />
+            <Slider x:Name="Slider2_5kHz" Minimum="-12" Maximum="12" />
+            <Slider x:Name="Slider4kHz" Minimum="-12" Maximum="12" />
+            <Slider x:Name="Slider6kHz" Minimum="-12" Maximum="12" />
+            <Slider x:Name="Slider8kHz" Minimum="-12" Maximum="12" />
+            <Slider x:Name="Slider10kHz" Minimum="-12" Maximum="12" />
+            <Slider x:Name="Slider12kHz" Minimum="-12" Maximum="12" />
+            <Slider x:Name="Slider16kHz" Minimum="-12" Maximum="12" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

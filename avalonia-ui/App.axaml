@@ -1,0 +1,31 @@
+<Application
+    x:Class="VK_UI3.App"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:VK_UI3"
+    RequestedThemeVariant="Dark">
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="avares://VK M/Themes/Generic.axaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <FontFamily x:Key="SegoeFluentIcons">Segoe Fluent Icons</FontFamily>
+            <FontFamily x:Key="VKSansDemiBold">avares://VK M/Fonts/VKSansDisplay-DemiBold.ttf#VK Sans Display DemiBold</FontFamily>
+            <FontFamily x:Key="VKSansMedium">avares://VK M/Fonts/VKSansDisplay-Medium.ttf#VK Sans Display Medium</FontFamily>
+            <FontFamily x:Key="VKSansBold">avares://VK M/Fonts/VKSansDisplay-Bold.ttf#VK Sans Display Bold</FontFamily>
+            <FontFamily x:Key="VKSansRegular">avares://VK M/Fonts/VKSansDisplay-Regular.ttf#VK Sans Display Regular</FontFamily>
+            <FontFamily x:Key="HelveticaBlack">avares://VK M/Fonts/HelveticaBlack.ttf#Helvetica Black</FontFamily>
+
+            <SolidColorBrush x:Key="CustomAcrylicInAppBrush" Color="#E61F1F1F" />
+            <SolidColorBrush x:Key="CustomAlternativeAcrylicInAppBrush" Color="#011F1F1F" />
+
+        </ResourceDictionary>
+    </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme />
+    </Application.Styles>
+
+</Application>

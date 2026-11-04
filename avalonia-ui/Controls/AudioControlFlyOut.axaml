@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:compat="using:VK_UI3.Compat"
+             x:Class="VK_UI3.Controls.AudioControlFlyOut">
+    <Border Padding="8" MinWidth="240" MaxHeight="480">
+        <ScrollViewer>
+            <StackPanel Spacing="2">
+                <TextBlock x:Name="TrackTitleText"
+                           FontWeight="SemiBold"
+                           TextTrimming="CharacterEllipsis"
+                           Margin="4,0,4,6" />
+
+                <Button x:Name="AddRemoveMass" Content="Добавить выбранное в профиль" Click="AddRemoveMass_Click" HorizontalAlignment="Stretch" />
+                <Button x:Name="DelRemoveMass" Content="Удалить выбранное из профиля" Click="DelRemoveMass_Click" HorizontalAlignment="Stretch" IsVisible="False" />
+                <Button x:Name="RemovePlayListMass" Content="Удалить выбранное из плейлиста" Click="RemovePlayListMass_Click" HorizontalAlignment="Stretch" />
+                <Button x:Name="DeselectAllBtn" Content="Снять выделение" Click="DeselectAllBtn_Click" HorizontalAlignment="Stretch" IsVisible="False" />
+
+                <Separator x:Name="FirstSeparator" IsVisible="False" />
+                <Separator x:Name="SecondSeparator" IsVisible="False" />
+
+                <Button x:Name="EditTrack" Content="Редактировать" Click="EditTrack_Click" HorizontalAlignment="Stretch" IsVisible="False" />
+                <Button x:Name="AddRemove" Content="Добавить к себе" Click="AddRemove_Click" HorizontalAlignment="Stretch" />
+                <Button x:Name="RemovePlayList" Content="Удалить из плейлиста" Click="RemovePlayList_Click" HorizontalAlignment="Stretch" IsVisible="False" />
+                <Button x:Name="ShowAsse" Content="Показать похожие" Click="ShowAsse_Click" HorizontalAlignment="Stretch" />
+                <Button x:Name="FlyGoAlbum" Content="Перейти в альбом" Click="GoToAlbum_Click" HorizontalAlignment="Stretch" />
+                <Button x:Name="disText" Click="DislikeClick" HorizontalAlignment="Stretch">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <compat:PathIcon x:Name="IconDis" Width="16" Height="16" />
+                        <TextBlock Text="Не нравится" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="AddArtistIgnore" Content="Пропускать треки исполнителя" Click="AddArtistIgnore_Click" HorizontalAlignment="Stretch" />
+                <Button Content="Скопировать ссылку" Click="CopyLink_Click" HorizontalAlignment="Stretch" />
+                <Button x:Name="PickFolderDownload" Content="Скачать в папку…" Click="PickFolderDownload_Click" HorizontalAlignment="Stretch" />
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

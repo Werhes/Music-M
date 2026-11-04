@@ -1,0 +1,23 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:compat="using:VK_UI3.Compat"
+             x:Class="VK_UI3.Controls.Blocks.MixControl">
+    <Border Padding="16" CornerRadius="10" Margin="0,0,0,8"
+            Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+            <Border Width="64" Height="64" CornerRadius="8" ClipToBounds="True"
+                    Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}">
+                <Panel>
+                    <compat:FontIcon Glyph="&#xE8FD;" FontSize="28"
+                                     HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.5" />
+                    <Image x:Name="CoverImage" Stretch="UniformToFill" />
+                </Panel>
+            </Border>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
+                <TextBlock x:Name="TitleText" FontSize="18" FontWeight="SemiBold" Text="Микс" />
+                <TextBlock x:Name="SubtitleText" Opacity="0.65" TextWrapping="Wrap" />
+            </StackPanel>
+            <Button Grid.Column="2" Content="Слушать" VerticalAlignment="Center" Click="Play_Click" />
+        </Grid>
+    </Border>
+</UserControl>

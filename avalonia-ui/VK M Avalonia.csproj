@@ -1,0 +1,327 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <AppxPackageVersion>1.0.3</AppxPackageVersion>
+        <Version>$(AppxPackageVersion)</Version>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net8.0-windows10.0.22621.0</TargetFramework>
+        <TargetPlatformMinVersion>10.0.22621.0</TargetPlatformMinVersion>
+        <WindowsSdkPackageVersion>10.0.22621.38</WindowsSdkPackageVersion>
+        <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+        <RootNamespace>VK_UI3</RootNamespace>
+        <AssemblyName>VK M</AssemblyName>
+        <ApplicationManifest>app.manifest</ApplicationManifest>
+        <Nullable>disable</Nullable>
+        <ImplicitUsings>disable</ImplicitUsings>
+        <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+        <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+        <Configurations>Debug;Release</Configurations>
+        <UserSecretsId>645ec4a4-9b68-4fbd-bdfd-4f49ee06b285</UserSecretsId>
+        <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
+        <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+        <CsWinRTEnabled>false</CsWinRTEnabled>
+        <DefaultItemExcludes>$(DefaultItemExcludes);**\obj\**;**\bin\**</DefaultItemExcludes>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <AvaloniaResource Include="Assets\**" />
+        <AvaloniaResource Include="Fonts\**" />
+        <AvaloniaResource Include="Resource\**" />
+        <AvaloniaResource Include="Views\ModalsPages\not_robot.js" />
+        <!-- Старые WinUI .xaml не компилировать Avalonia XAML-компилятором -->
+        <AvaloniaXaml Remove="**\*.xaml" />
+        <AvaloniaResource Remove="**\*.xaml" />
+        <Content Include="icon.ico">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </Content>
+        <None Update="Assets\icon.ico">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <None Update="DownloadTrack\ffmpeg.exe">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Avalonia" Version="11.3.22" />
+        <PackageReference Include="Avalonia.Desktop" Version="11.3.22" />
+        <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.22" />
+        <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.22" />
+        <PackageReference Include="Avalonia.Skia" Version="11.3.22" />
+        <PackageReference Include="Microsoft.AspNet.WebApi.Client" Version="6.0.0" />
+        <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.0" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+        <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.0" />
+        <PackageReference Include="Microsoft.Windows.CsWin32" Version="0.3.106">
+            <PrivateAssets>all</PrivateAssets>
+        </PackageReference>
+        <PackageReference Include="Refractored.MvvmHelpers" Version="1.6.2" />
+        <PackageReference Include="sqlite-net-pcl" Version="1.9.172" />
+        <PackageReference Include="System.Drawing.Common" Version="9.0.6" />
+        <PackageReference Include="TagLibSharp" Version="2.3.0" />
+        <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4022.49" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="DiscordRPC\DiscordRPC\DiscordRPC.csproj" />
+        <ProjectReference Include="FFMediaToolkit\FFMediaToolkit.csproj" />
+        <ProjectReference Include="MusicX.Core\MusicX.Core.csproj" />
+        <ProjectReference Include="MusicX.Shared\MusicX.Shared.csproj" />
+        <ProjectReference Include="SetupLib\SetupLib.csproj" />
+        <ProjectReference Include="StatSlyLib\StatSlyLib.csproj" />
+        <ProjectReference Include="VkNet.AudioBypassService\VkNet.AudioBypassService.csproj" />
+        <ProjectReference Include="VkNet.Extensions.DependencyInjection\VkNet.Extensions.DependencyInjection.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <!-- Библиотеки лежат внутри папки проекта — исключаем их из компиляции приложения -->
+        <Compile Remove="DiscordRPC\DiscordRPC\**" />
+        <Compile Remove="FFMediaToolkit\**" />
+        <Compile Remove="MusicX.Core\**" />
+        <Compile Remove="MusicX.Shared\**" />
+        <Compile Remove="SetupLib\**" />
+        <Compile Remove="SignalR.Protobuf\**" />
+        <Compile Remove="StatSlyLib\**" />
+        <Compile Remove="VkNet\**" />
+        <Compile Remove="VkNet.AudioBypassService\**" />
+        <Compile Remove="VkNet.Extensions.DependencyInjection\**" />
+        <Page Remove="DiscordRPC\DiscordRPC\**" />
+        <Page Remove="FFMediaToolkit\**" />
+        <Page Remove="MusicX.Core\**" />
+        <Page Remove="MusicX.Shared\**" />
+        <Page Remove="SetupLib\**" />
+        <Page Remove="SignalR.Protobuf\**" />
+        <Page Remove="StatSlyLib\**" />
+        <Page Remove="VkNet\**" />
+        <Page Remove="VkNet.AudioBypassService\**" />
+        <Page Remove="VkNet.Extensions.DependencyInjection\**" />
+        <None Remove="DiscordRPC\DiscordRPC\**" />
+        <None Remove="FFMediaToolkit\**" />
+        <None Remove="MusicX.Core\**" />
+        <None Remove="MusicX.Shared\**" />
+        <None Remove="SetupLib\**" />
+        <None Remove="SignalR.Protobuf\**" />
+        <None Remove="StatSlyLib\**" />
+        <None Remove="VkNet\**" />
+        <None Remove="VkNet.AudioBypassService\**" />
+        <None Remove="VkNet.Extensions.DependencyInjection\**" />
+        <Content Remove="DiscordRPC\DiscordRPC\**" />
+        <Content Remove="FFMediaToolkit\**" />
+        <Content Remove="MusicX.Core\**" />
+        <Content Remove="MusicX.Shared\**" />
+        <Content Remove="SetupLib\**" />
+        <Content Remove="SignalR.Protobuf\**" />
+        <Content Remove="StatSlyLib\**" />
+        <Content Remove="VkNet\**" />
+        <Content Remove="VkNet.AudioBypassService\**" />
+        <Content Remove="VkNet.Extensions.DependencyInjection\**" />
+        <EmbeddedResource Remove="DiscordRPC\DiscordRPC\**" />
+        <EmbeddedResource Remove="FFMediaToolkit\**" />
+        <EmbeddedResource Remove="MusicX.Core\**" />
+        <EmbeddedResource Remove="MusicX.Shared\**" />
+        <EmbeddedResource Remove="SetupLib\**" />
+        <EmbeddedResource Remove="SignalR.Protobuf\**" />
+        <EmbeddedResource Remove="StatSlyLib\**" />
+        <EmbeddedResource Remove="VkNet\**" />
+        <EmbeddedResource Remove="VkNet.AudioBypassService\**" />
+        <EmbeddedResource Remove="VkNet.Extensions.DependencyInjection\**" />
+        <Resource Remove="DiscordRPC\DiscordRPC\**" />
+        <Resource Remove="FFMediaToolkit\**" />
+        <Resource Remove="MusicX.Core\**" />
+        <Resource Remove="MusicX.Shared\**" />
+        <Resource Remove="SetupLib\**" />
+        <Resource Remove="SignalR.Protobuf\**" />
+        <Resource Remove="StatSlyLib\**" />
+        <Resource Remove="VkNet\**" />
+        <Resource Remove="VkNet.AudioBypassService\**" />
+        <Resource Remove="VkNet.Extensions.DependencyInjection\**" />
+    </ItemGroup>
+    <ItemGroup>
+        <!-- Временно исключено до порта (WinUI API) -->
+        <Compile Remove="Controllers\AccountController.xaml.cs" />
+        <Compile Remove="Controllers\ChooseLoginWayControl.xaml.cs" />
+        <Compile Remove="Controllers\NavMenuController.xaml.cs" />
+        <Compile Remove="Controls\Blocks\ArtistBannerBlockControl.xaml.cs" />
+        <Compile Remove="Controls\Blocks\BigBannerControl.xaml.cs" />
+        <Compile Remove="Controls\Blocks\Buttons.xaml.cs" />
+        <Compile Remove="Controls\Blocks\CuratorBannerBlockControl.xaml.cs" />
+        <Compile Remove="Controls\Blocks\GroupsBlockControl.xaml.cs" />
+        <Compile Remove="Controls\Blocks\ListConcerts.xaml.cs" />
+        <Compile Remove="Controls\Blocks\ListLinks.xaml.cs" />
+        <Compile Remove="Controls\Blocks\ListMerch.xaml.cs" />
+        <Compile Remove="Controls\Blocks\ListPlaylists.xaml.cs" />
+        <Compile Remove="Controls\Blocks\ListTracks.xaml.cs" />
+        <Compile Remove="Controls\Blocks\ListTracksFull.xaml.cs" />
+        <Compile Remove="Controls\Blocks\ListVideo.xaml.cs" />
+        <Compile Remove="Controls\Blocks\MixControl.xaml.cs" />
+        <Compile Remove="Controls\Blocks\OwnerCell.xaml.cs" />
+        <Compile Remove="Controls\Blocks\PlaceHolderBig.xaml.cs" />
+        <Compile Remove="Controls\Blocks\PlaceholderBlockControl.xaml.cs" />
+        <Compile Remove="Controls\Blocks\RecommsPlaylistBlock.xaml.cs" />
+        <Compile Remove="Controls\Blocks\RemomendedUsersPlaylist.xaml.cs" />
+        <Compile Remove="Controls\Blocks\SuggestionsList.xaml.cs" />
+        <Compile Remove="Controls\Blocks\TextsBlockControl.xaml.cs" />
+        <Compile Remove="Controls\ArtistMixButton.xaml.cs" />
+        <Compile Remove="Controls\BannerControl.xaml.cs" />
+        <Compile Remove="Controls\BlockControl.xaml.cs" />
+        <Compile Remove="Controls\ConcertControl.xaml.cs" />
+        <Compile Remove="Controls\DefaultControl.xaml.cs" />
+        <Compile Remove="Controls\LinksController.xaml.cs" />
+        <Compile Remove="Controls\ListenTogetherControl.xaml.cs" />
+        <Compile Remove="Controls\LyricController.xaml.cs" />
+        <Compile Remove="Controls\MerchControl.xaml.cs" />
+        <Compile Remove="Controls\MixCropButton.xaml.cs" />
+        <Compile Remove="Controls\PlaylistControl.xaml.cs" />
+        <Compile Remove="Controls\RecommsPlaylist.xaml.cs" />
+        <Compile Remove="Controls\RecomUsersControl.xaml.cs" />
+        <Compile Remove="Controls\SuggestionsControl.xaml.cs" />
+        <Compile Remove="Controls\TitleBlockControl.xaml.cs" />
+        <Compile Remove="Controls\TrackControl.xaml.cs" />
+        <Compile Remove="Controls\VibeControl.xaml.cs" />
+        <Compile Remove="Controls\VideoController.xaml.cs" />
+        <Compile Remove="Helpers\Animations\AnimatedNavMenuController.xaml.cs" />
+        <Compile Remove="Helpers\Animations\AnimatedSearch.xaml.cs" />
+        <Compile Remove="Helpers\Animations\AnimationsChangeLottie.cs" />
+        <Compile Remove="Helpers\Animations\NavigateFrame.cs" />
+        <Compile Remove="Helpers\Animations\Palka.cs" />
+        <Compile Remove="Helpers\Staggered\ActivityFeedLayout.cs" />
+        <Compile Remove="Helpers\Staggered\StaggeredColumnLayout.cs" />
+        <Compile Remove="Helpers\Staggered\StaggeredItem.cs" />
+        <Compile Remove="Helpers\Staggered\StaggeredLayout.cs" />
+        <Compile Remove="Helpers\Staggered\StaggeredLayoutItemsStretch.cs" />
+        <Compile Remove="Helpers\Staggered\StaggeredLayoutState.cs" />
+        <Compile Remove="VKs\IVK\MessagesAudio.cs" />
+        <Compile Remove="Services\ConfettiService.cs" />
+        <Compile Remove="SnowFlake\SnowFlake.cs" />
+        <Compile Remove="SnowFlake\SnowFlakeEffect.cs" />
+        <Compile Remove="Views\Controls\BannerControlUnivers.xaml.cs" />
+        <Compile Remove="Views\Controls\BlockButtonView.xaml.cs" />
+        <Compile Remove="Views\Controls\ChoosenControl.xaml.cs" />
+        <Compile Remove="Views\Controls\CustomScrollView.cs" />
+        <Compile Remove="Views\Controls\CustomVideoMedia.cs" />
+        <Compile Remove="Views\Controls\CustomVideoTrailer.xaml.cs" />
+        <Compile Remove="Views\Controls\ListeningContentItemControl.xaml.cs" />
+        <Compile Remove="Views\Controls\SocialLinkButtonControl.xaml.cs" />
+        <Compile Remove="Views\Controls\VideoView.xaml.cs" />
+        <Compile Remove="Views\Controls\WhatListeningItemControl.xaml.cs" />
+        <Compile Remove="Views\Download\DownloadController.xaml.cs" />
+        <Compile Remove="Views\Download\DownloadFFmpegController.xaml.cs" />
+        <Compile Remove="Views\Download\DOwnloadsList.xaml.cs" />
+        <Compile Remove="Views\LoginWindow\AccountList.xaml.cs" />
+        <Compile Remove="Views\LoginWindow\ChooseVerMethods.cs.xaml.cs" />
+        <Compile Remove="Views\LoginWindow\ExtendFrame.cs" />
+        <Compile Remove="Views\LoginWindow\Login.xaml.cs" />
+        <Compile Remove="Views\LoginWindow\OtpCode.xaml.cs" />
+        <Compile Remove="Views\LoginWindow\Password.xaml.cs" />
+        <Compile Remove="Views\ModalsPages\MixControls\BTNSControl.xaml.cs" />
+        <Compile Remove="Views\ModalsPages\MixControls\PicturedButton.xaml.cs" />
+        <Compile Remove="Views\ModalsPages\MixControls\PicturedControl.xaml.cs" />
+        <Compile Remove="Views\ModalsPages\MixControls\SimpleButtons.xaml.cs" />
+        <Compile Remove="Views\ModalsPages\CaptchaEnter.xaml.cs" />
+        <Compile Remove="Views\ModalsPages\CreatePlayList.xaml.cs" />
+        <Compile Remove="Views\ModalsPages\CreatePost.xaml.cs" />
+        <Compile Remove="Views\ModalsPages\CustomDialog.xaml.cs" />
+        <Compile Remove="Views\ModalsPages\EditTrack.xaml.cs" />
+        <Compile Remove="Views\ModalsPages\EqualizerControl.xaml.cs" />
+        <Compile Remove="Views\ModalsPages\EqualizerControlPage.xaml.cs" />
+        <Compile Remove="Views\ModalsPages\LyricsPage.xaml.cs" />
+        <Compile Remove="Views\ModalsPages\SettingMix.xaml.cs" />
+        <Compile Remove="Views\ModalsPages\waitPage.xaml.cs" />
+        <Compile Remove="Views\Notification\NotifController.xaml.cs" />
+        <Compile Remove="Views\Notification\NotificationList.xaml.cs" />
+        <Compile Remove="Views\Search\SearchView.xaml.cs" />
+        <Compile Remove="Views\Settings\AppVersionText.cs" />
+        <Compile Remove="Views\Settings\ArchivateTracks.cs" />
+        <Compile Remove="Views\Settings\AutoClearImageCacheSetting.cs" />
+        <Compile Remove="Views\Settings\BackDropSetting.cs" />
+        <Compile Remove="Views\Settings\CheckUpdate.cs" />
+        <Compile Remove="Views\Settings\ClearImageCacheButton.cs" />
+        <Compile Remove="Views\Settings\ConfettiAngleSetting.cs" />
+        <Compile Remove="Views\Settings\ConfettiColorSetting.cs" />
+        <Compile Remove="Views\Settings\ConfettiContinuousIntervalSetting.cs" />
+        <Compile Remove="Views\Settings\ConfettiDriftSetting.cs" />
+        <Compile Remove="Views\Settings\ConfettiGravitySetting.cs" />
+        <Compile Remove="Views\Settings\ConfettiManualFireButton.cs" />
+        <Compile Remove="Views\Settings\ConfettiParticleCountSetting.cs" />
+        <Compile Remove="Views\Settings\ConfettiPresetSetting.cs" />
+        <Compile Remove="Views\Settings\ConfettiRandomColorSetting.cs" />
+        <Compile Remove="Views\Settings\ConfettiRandomOriginSetting.cs" />
+        <Compile Remove="Views\Settings\ConfettiResetButton.cs" />
+        <Compile Remove="Views\Settings\ConfettiScalarSetting.cs" />
+        <Compile Remove="Views\Settings\ConfettiSetting.cs" />
+        <Compile Remove="Views\Settings\ConfettiSettingsExpander.xaml.cs" />
+        <Compile Remove="Views\Settings\ConfettiShapesSetting.cs" />
+        <Compile Remove="Views\Settings\ConfettiSpreadSetting.cs" />
+        <Compile Remove="Views\Settings\ConfettiStartVelocitySetting.cs" />
+        <Compile Remove="Views\Settings\ConfettiStopButton.cs" />
+        <Compile Remove="Views\Settings\ConfettiTicksSetting.cs" />
+        <Compile Remove="Views\Settings\CreateDesktopShortcut.cs" />
+        <Compile Remove="Views\Settings\DeleteAllAudioProfile.cs" />
+        <Compile Remove="Views\Settings\DevFeaturesEnabledSetting.cs" />
+        <Compile Remove="Views\Settings\DisableDiscordIntegration.cs" />
+        <Compile Remove="Views\Settings\DisableNavigationAnimationsSetting.cs" />
+        <Compile Remove="Views\Settings\DownloadAllSetting.cs" />
+        <Compile Remove="Views\Settings\EnableDownloadQueueSetting.cs" />
+        <Compile Remove="Views\Settings\FfmpegSettingsExpander.xaml.cs" />
+        <Compile Remove="Views\Settings\FullScreenLyricsSetting.cs" />
+        <Compile Remove="Views\Settings\HideToTraySetting.cs" />
+        <Compile Remove="Views\Settings\HighlightPlayedTracks.cs" />
+        <Compile Remove="Views\Settings\HotkeySettingControl.xaml.cs" />
+        <Compile Remove="Views\Settings\HotkeySettingControlDevWinUI.xaml.cs" />
+        <Compile Remove="Views\Settings\HotkeySettingsExpander.xaml.cs" />
+        <Compile Remove="Views\Settings\ImageCacheEnabledSetting.cs" />
+        <Compile Remove="Views\Settings\ImageCacheMaxFilesSetting.cs" />
+        <Compile Remove="Views\Settings\MaxConcurrentDownloadsSetting.cs" />
+        <Compile Remove="Views\Settings\MemoryCacheEnabledSetting.cs" />
+        <Compile Remove="Views\Settings\MemoryCacheTimeLiveSetting.cs" />
+        <Compile Remove="Views\Settings\PhotoCacheSize.cs" />
+        <Compile Remove="Views\Settings\SettingsPage.xaml.cs" />
+        <Compile Remove="Views\Settings\SnowflakesColorSetting.cs" />
+        <Compile Remove="Views\Settings\SnowflakesCountSetting.cs" />
+        <Compile Remove="Views\Settings\SnowflakesRainbowSetting.cs" />
+        <Compile Remove="Views\Settings\SnowflakesSetting.cs" />
+        <Compile Remove="Views\Settings\SnowflakesSettingsExpander.xaml.cs" />
+        <Compile Remove="Views\Settings\StartAllTaskSetting.cs" />
+        <Compile Remove="Views\Settings\StartUpSetting.cs" />
+        <Compile Remove="Views\Settings\UseFfmpegForPlaybackSetting.cs" />
+        <Compile Remove="Views\Settings\UserHashText.cs" />
+        <Compile Remove="Views\Share\ShareControllers\ConvController.xaml.cs" />
+        <Compile Remove="Views\Share\ShareControllers\UserControllers.xaml.cs" />
+        <Compile Remove="Views\Share\ConversationsList.xaml.cs" />
+        <Compile Remove="Views\Share\FriendsList.xaml.cs" />
+        <Compile Remove="Views\Tasks\TaskController.xaml.cs" />
+        <Compile Remove="Views\Tasks\TaskList.xaml.cs" />
+        <Compile Remove="Views\Upload\UploadController.xaml.cs" />
+        <Compile Remove="Views\Upload\UploadList.xaml.cs" />
+        <Compile Remove="Views\DevFeaturesPage.xaml.cs" />
+        <Compile Remove="Views\ErrorPage.xaml.cs" />
+        <Compile Remove="Views\ListenTogetherErrorWindow.xaml.cs" />
+        <Compile Remove="Views\LockScreenWindow.xaml.cs" />
+        <Compile Remove="Views\LogViewerWindow.xaml.cs" />
+        <Compile Remove="Views\MainMenu.xaml.cs" />
+        <Compile Remove="Views\MainView.xaml.cs" />
+        <Compile Remove="Views\MiniAppView.xaml.cs" />
+        <Compile Remove="Views\PlayList.xaml.cs" />
+        <Compile Remove="Views\PlayListPage.xaml.cs" />
+        <Compile Remove="Views\SectionView.xaml.cs" />
+        <Compile Remove="Views\SplashWindow.xaml.cs" />
+        <Compile Remove="Views\UpdatePage.xaml.cs" />
+        <Compile Remove="Views\UserPlayList.xaml.cs" />
+        <Compile Remove="Views\WaitView.xaml.cs" />
+        <Compile Remove="Views\WhatListeningPage.xaml.cs" />
+        <Compile Remove="MainWindow.xaml.cs" />
+        <Compile Remove="MainWindow.PlayerStub.cs" />
+        <Compile Remove="Views\MainView.PlayerStub.cs" />
+        <!-- Старые WinUI code-behind плеера/меню (заменены *.axaml.cs) -->
+        <Compile Remove="Controllers\AudioPlayer.xaml.cs" />
+        <Compile Remove="Controllers\BetterPlayer.xaml.cs" />
+        <Compile Remove="Controls\AudioControlFlyOut.xaml.cs" />
+        <Compile Remove="Views\FullScreenWindow.xaml.cs" />
+    </ItemGroup>
+
+
+    <!-- Временно исключены axaml до ручного порта WinUI-контролов -->
+    <ItemGroup>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    </ItemGroup>
+</Project>
+

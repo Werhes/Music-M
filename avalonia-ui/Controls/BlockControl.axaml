@@ -1,0 +1,8 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="VK_UI3.Controls.BlockControl">
+    <StackPanel Spacing="8" Margin="0,0,0,16">
+        <TextBlock x:Name="BlockTitle" FontSize="18" FontWeight="SemiBold" />
+        <ContentControl x:Name="BlockContent" />
+    </StackPanel>
+</UserControl>

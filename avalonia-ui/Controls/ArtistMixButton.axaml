@@ -1,0 +1,80 @@
+﻿<UserControl
+    x:Class="VK_UI3.Controls.ArtistMixButton"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:anim="using:VK_UI3.Helpers.Animations"
+    Width="200"
+    Height="245"
+    Margin="3,0,4,6"
+    PointerEntered="UserControl_PointerEntered"
+    PointerExited="UserControl_PointerExited"
+    PointerPressed="UserControl_PointerPressed">
+
+    <Border Background="{DynamicResource LayerOnAccentAcrylicFillColorDefaultBrush}" CornerRadius="8">
+        <Grid>
+            <Grid>
+                <FontIcon Glyph="&#xE90B;" />
+                <Grid x:Name="fadeOp"
+                      Background="{DynamicResource LayerOnAccentAcrylicFillColorDefaultBrush}"
+                      Opacity="1">
+                    <anim:GridImagesCustom x:Name="GridThumbs" Stretch="Uniform">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                    </anim:GridImagesCustom>
+                    <anim:GridImagesCustom x:Name="GridThumbsForeground"
+                                           Width="150"
+                                           Height="150"
+                                           Margin="0,0,-20,-30"
+                                           VerticalAlignment="Bottom"
+                                           CornerRadius="100"
+                                           Stretch="UniformToFill">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                    </anim:GridImagesCustom>
+                </Grid>
+            </Grid>
+
+            <Grid Padding="10">
+                <StackPanel HorizontalAlignment="Left" Orientation="Vertical">
+                    <TextBlock x:Name="TitleText" FontSize="20" Text="{Binding Title}" TextWrapping="Wrap" />
+                    <TextBlock x:Name="DescriptionText"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                               Text="{Binding Description}"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+
+                <SymbolIcon Width="24"
+                            Height="24"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Bottom"
+                            Symbol="List" />
+
+                <Border x:Name="btnGrid"
+                        Width="50"
+                        Height="50"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Bottom"
+                        Background="{DynamicResource SystemControlBackgroundAltMediumHighBrush}"
+                        CornerRadius="100"
+                        Opacity="0">
+                    <FontIcon x:Name="PlayPause"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              Glyph="&#xF5B0;" />
+                </Border>
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>

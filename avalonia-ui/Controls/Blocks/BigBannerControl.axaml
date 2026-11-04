@@ -1,0 +1,16 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="VK_UI3.Controls.Blocks.BigBannerControl">
+    <Border Height="220" CornerRadius="10" ClipToBounds="True" Margin="0,0,0,8"
+            Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}">
+        <Panel>
+            <Image x:Name="BannerImage" Stretch="UniformToFill" Opacity="0.85" />
+            <Border Background="#66000000" VerticalAlignment="Bottom" Padding="16,12">
+                <StackPanel Spacing="4">
+                    <TextBlock x:Name="TitleText" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" />
+                    <TextBlock x:Name="SubText" Opacity="0.8" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+        </Panel>
+    </Border>
+</UserControl>

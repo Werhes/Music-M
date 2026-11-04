@@ -1,0 +1,9 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:compat="using:VK_UI3.Compat"
+             x:Class="VK_UI3.Controllers.ChooseLoginWayControl">
+    <StackPanel Spacing="8" Margin="16">
+        <Button Content="Войти через VK" HorizontalAlignment="Stretch" />
+        <Button Content="QR-код" HorizontalAlignment="Stretch" />
+    </StackPanel>
+</UserControl>

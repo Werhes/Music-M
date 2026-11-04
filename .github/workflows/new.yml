@@ -43,7 +43,7 @@ jobs:
         id: get_version
         run: |
           $repoName = "${{ github.repository }}".Split('/')[1]
-          $csprojPath = "D:\a\$repoName\$repoName\VK UI3\VK UI3.csproj"
+          $csprojPath = "D:\a\$repoName\$repoName\winui3\VK UI3.csproj"
           $content = Get-Content -Raw -Path $csprojPath
           if ($content -match '<AppxPackageVersion>\s*([^<]+?)\s*</AppxPackageVersion>') {
             $version = $matches[1].Trim()
@@ -58,7 +58,7 @@ jobs:
     needs: prepare
     runs-on: windows-latest
     env:
-      Solution_Name_Unpacked: "VK UI3"
+      Solution_Name_Unpacked: "winui3"
       Configuration_unpacked: Unpacked
     steps:
       - name: Checkout
@@ -69,9 +69,9 @@ jobs:
       - name: Обновить TOKEN_STAT_SLY
         run: |
           $repoName = "${{ github.repository }}".Split('/')[1]
-          $content = Get-Content -Path "D:\a\$repoName\$repoName\VK UI3\StaticParams.cs"
+          $content = Get-Content -Path "D:\a\$repoName\$repoName\winui3\StaticParams.cs"
           $updatedContent = $content -replace 'Environment.GetEnvironmentVariable\("TOKEN_STAT_SLY"\)', '"${{ secrets.TOKEN_STAT_SLY }}"'
-          Set-Content -Path "D:\a\$repoName\$repoName\VK UI3\StaticParams.cs" -Value $updatedContent
+          Set-Content -Path "D:\a\$repoName\$repoName\winui3\StaticParams.cs" -Value $updatedContent
 
       - name: Install .NET Core
         uses: actions/setup-dotnet@v4
@@ -83,7 +83,7 @@ jobs:
 
       - name: Build EXE x64
         run: |
-          msbuild "$env:Solution_Name_Unpacked\$env:Solution_Name_Unpacked.csproj" `
+          msbuild "$env:Solution_Name_Unpacked\VK UI3.csproj" `
             "/p:Configuration=$env:Configuration_unpacked" `
             "/p:Platform=x64" `
             "/p:RuntimeIdentifier=win-x64" `
@@ -98,9 +98,13 @@ jobs:
         run: |
           $buildDir = Join-Path "$env:Solution_Name_Unpacked\bin" "x64\$env:Configuration_unpacked"
           if (-not (Test-Path $buildDir)) { throw "Папка сборки для x64 не найдена" }
+          # Берём каталог с самим exe (runtime output win-x64), чтобы в архиве не было папки в папке
+          $exe = Get-ChildItem -Path $buildDir -Filter "VK M.exe" -Recurse -File | Select-Object -First 1
+          if ($null -eq $exe) { throw "VK M.exe не найден в $buildDir" }
+          $srcDir = $exe.DirectoryName
           $zipName = "VK_UI3_x64.zip"
           if (Test-Path $zipName) { Remove-Item $zipName -Force }
-          Compress-Archive -Path "$buildDir\*" -DestinationPath $zipName -Force
+          Compress-Archive -Path "$srcDir\*" -DestinationPath $zipName -Force
 
       - name: Upload EXE x64
         uses: actions/upload-artifact@v4
@@ -114,7 +118,7 @@ jobs:
     needs: prepare
     runs-on: windows-latest
     env:
-      Solution_Name_Unpacked: "VK UI3"
+      Solution_Name_Unpacked: "winui3"
       Configuration_unpacked: Unpacked
     steps:
       - name: Checkout
@@ -125,9 +129,9 @@ jobs:
       - name: Обновить TOKEN_STAT_SLY
         run: |
           $repoName = "${{ github.repository }}".Split('/')[1]
-          $content = Get-Content -Path "D:\a\$repoName\$repoName\VK UI3\StaticParams.cs"
+          $content = Get-Content -Path "D:\a\$repoName\$repoName\winui3\StaticParams.cs"
           $updatedContent = $content -replace 'Environment.GetEnvironmentVariable\("TOKEN_STAT_SLY"\)', '"${{ secrets.TOKEN_STAT_SLY }}"'
-          Set-Content -Path "D:\a\$repoName\$repoName\VK UI3\StaticParams.cs" -Value $updatedContent
+          Set-Content -Path "D:\a\$repoName\$repoName\winui3\StaticParams.cs" -Value $updatedContent
 
       - name: Install .NET Core
         uses: actions/setup-dotnet@v4
@@ -139,7 +143,7 @@ jobs:
 
       - name: Build EXE x86
         run: |
-          msbuild "$env:Solution_Name_Unpacked\$env:Solution_Name_Unpacked.csproj" `
+          msbuild "$env:Solution_Name_Unpacked\VK UI3.csproj" `
             "/p:Configuration=$env:Configuration_unpacked" `
             "/p:Platform=x86" `
             "/p:RuntimeIdentifier=win-x86" `
@@ -154,9 +158,13 @@ jobs:
         run: |
           $buildDir = Join-Path "$env:Solution_Name_Unpacked\bin" "x86\$env:Configuration_unpacked"
           if (-not (Test-Path $buildDir)) { throw "Папка сборки для x86 не найдена" }
+          # Берём каталог с самим exe (runtime output win-x86), чтобы в архиве не было папки в папке
+          $exe = Get-ChildItem -Path $buildDir -Filter "VK M.exe" -Recurse -File | Select-Object -First 1
+          if ($null -eq $exe) { throw "VK M.exe не найден в $buildDir" }
+          $srcDir = $exe.DirectoryName
           $zipName = "VK_UI3_x86.zip"
           if (Test-Path $zipName) { Remove-Item $zipName -Force }
-          Compress-Archive -Path "$buildDir\*" -DestinationPath $zipName -Force
+          Compress-Archive -Path "$srcDir\*" -DestinationPath $zipName -Force
 
       - name: Upload EXE x86
         uses: actions/upload-artifact@v4
@@ -170,7 +178,7 @@ jobs:
     needs: prepare
     runs-on: windows-latest
     env:
-      Solution_Name_Unpacked: "VK UI3"
+      Solution_Name_Unpacked: "winui3"
       Configuration_unpacked: Unpacked
     steps:
       - name: Checkout
@@ -181,9 +189,9 @@ jobs:
       - name: Обновить TOKEN_STAT_SLY
         run: |
           $repoName = "${{ github.repository }}".Split('/')[1]
-          $content = Get-Content -Path "D:\a\$repoName\$repoName\VK UI3\StaticParams.cs"
+          $content = Get-Content -Path "D:\a\$repoName\$repoName\winui3\StaticParams.cs"
           $updatedContent = $content -replace 'Environment.GetEnvironmentVariable\("TOKEN_STAT_SLY"\)', '"${{ secrets.TOKEN_STAT_SLY }}"'
-          Set-Content -Path "D:\a\$repoName\$repoName\VK UI3\StaticParams.cs" -Value $updatedContent
+          Set-Content -Path "D:\a\$repoName\$repoName\winui3\StaticParams.cs" -Value $updatedContent
 
       - name: Install .NET Core
         uses: actions/setup-dotnet@v4
@@ -195,7 +203,7 @@ jobs:
 
       - name: Build EXE ARM64
         run: |
-          msbuild "$env:Solution_Name_Unpacked\$env:Solution_Name_Unpacked.csproj" `
+          msbuild "$env:Solution_Name_Unpacked\VK UI3.csproj" `
             "/p:Configuration=$env:Configuration_unpacked" `
             "/p:Platform=ARM64" `
             "/p:RuntimeIdentifier=win-arm64" `
@@ -329,9 +337,59 @@ jobs:
           path: InstallerOutput/*.exe
           retention-days: 30
 
+  # ============ JOB: Build MSIX (x64) ============
+  build_msix_x64:
+    needs: prepare
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Update TOKEN_STAT_SLY
+        run: |
+          $repoName = "${{ github.repository }}".Split('/')[1]
+          $content = Get-Content -Path "D:\a\$repoName\$repoName\winui3\StaticParams.cs"
+          $updatedContent = $content -replace 'Environment.GetEnvironmentVariable\("TOKEN_STAT_SLY"\)', '"${{ secrets.TOKEN_STAT_SLY }}"'
+          Set-Content -Path "D:\a\$repoName\$repoName\winui3\StaticParams.cs" -Value $updatedContent
+
+      - name: Install .NET Core
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Setup MSBuild.exe
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build MSIX (x64)
+        run: |
+          msbuild "VK UI3 (Package)\VK UI3 (Package).wapproj" `
+            /restore `
+            "/p:Configuration=Release" `
+            "/p:Platform=x64" `
+            "/p:AppxPackageSigningEnabled=false" `
+            "/p:WarningLevel=0" `
+            /p:TreatWarningsAsErrors=false `
+            /clp:ErrorsOnly
+
+      - name: Find and copy MSIX
+        shell: pwsh
+        run: |
+          $msix = Get-ChildItem -Path "VK UI3 (Package)" -Recurse -Filter *.msix -File | Select-Object -First 1
+          if ($null -eq $msix) { throw "MSIX not found" }
+          Copy-Item $msix.FullName -Destination "VK_M_MSIX_x64.msix" -Force
+
+      - name: Upload MSIX
+        uses: actions/upload-artifact@v4
+        with:
+          name: VK_M_MSIX_x64
+          path: VK_M_MSIX_x64.msix
+          retention-days: 30
+
   # ============ JOB 6: Создание релиза (зависит от всех сборок EXE и установщика) ============
   create_release:
-    needs: [prepare, build_exe_x64, build_exe_x86, build_exe_arm64, build_installer, build_portable_x64, build_inno_installer]
+    needs: [prepare, build_exe_x64, build_exe_x86, build_exe_arm64, build_installer, build_portable_x64, build_inno_installer, build_msix_x64]
     runs-on: windows-latest
     if: github.event.inputs.release == 'true'
     steps:

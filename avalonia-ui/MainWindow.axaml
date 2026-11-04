@@ -1,0 +1,178 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:compat="using:VK_UI3.Compat"
+        xmlns:tasks="using:VK_UI3.Views.Tasks"
+        xmlns:download="using:VK_UI3.Views.Download"
+        xmlns:upload="using:VK_UI3.Views.Upload"
+        xmlns:login="using:VK_UI3.Views.LoginWindow"
+        x:Class="VK_UI3.MainWindow"
+        x:Name="mainWindoww"
+        Title="Music M"
+        Width="1280"
+        Height="800"
+        MinWidth="900"
+        MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        TransparencyLevelHint="Mica"
+        Background="Transparent"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaChromeHints="NoChrome"
+        ExtendClientAreaTitleBarHeightHint="36"
+        Icon="/Assets/icon.ico">
+
+    <Window.Styles>
+        <Style Selector="Button.titleBarBtn">
+            <Setter Property="Width" Value="36" />
+            <Setter Property="Height" Value="28" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="0,0,2,0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="5" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.titleBarBtn:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#22FFFFFF" />
+        </Style>
+        <Style Selector="Button.captionBtn">
+            <Setter Property="Width" Value="46" />
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="0" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="Button.captionBtn:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#22FFFFFF" />
+        </Style>
+        <Style Selector="Button.captionClose:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#E81123" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="36,*">
+        <!-- Custom title bar -->
+        <Border x:Name="TitleBarChrome"
+                Grid.Row="0"
+                Background="#01FFFFFF"
+                PointerPressed="TitleBar_PointerPressed"
+                DoubleTapped="TitleBar_DoubleTapped">
+            <Grid ColumnDefinitions="*,Auto" Margin="8,0,0,0">
+                <Grid x:Name="AppTitleBar"
+                      Grid.Column="0"
+                      ColumnDefinitions="Auto,Auto,Auto,Auto,*,Auto">
+                    <Button x:Name="BackBTN"
+                            Grid.Column="0"
+                            Classes="titleBarBtn"
+                            IsVisible="False"
+                            ToolTip.Tip="Назад"
+                            Click="BackClick">
+                        <compat:FontIcon Glyph="&#xE72B;" FontSize="14" />
+                    </Button>
+                    <Button x:Name="RefreshBTN"
+                            Grid.Column="1"
+                            Classes="titleBarBtn"
+                            IsVisible="False"
+                            ToolTip.Tip="Обновить"
+                            Click="RefreshClick_Click">
+                        <compat:FontIcon Glyph="&#xE72C;" FontSize="14" />
+                    </Button>
+
+                    <Panel Grid.Column="2" Margin="4,0,6,0" VerticalAlignment="Center">
+                        <Image Width="18" Height="18"
+                               Source="/Assets/StoreLogo.scale-400.png"
+                               VerticalAlignment="Center" />
+                    </Panel>
+
+                    <TextBlock x:Name="AppTitle"
+                               Grid.Column="3"
+                               Text="Music M"
+                               FontSize="13"
+                               VerticalAlignment="Center"
+                               Margin="0,0,12,0"
+                               IsHitTestVisible="False" />
+
+                    <StackPanel Grid.Column="5"
+                                Orientation="Horizontal"
+                                Spacing="2"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                Margin="0,0,4,0">
+                        <Button x:Name="DownLoadBTN"
+                                Classes="titleBarBtn"
+                                IsVisible="False"
+                                ToolTip.Tip="Загрузки">
+                            <Button.Flyout>
+                                <Flyout Placement="Bottom">
+                                    <download:DownloadsList MaxWidth="360" MaxHeight="420" />
+                                </Flyout>
+                            </Button.Flyout>
+                            <compat:FontIcon Glyph="&#xE896;" FontSize="14" />
+                        </Button>
+                        <Button x:Name="TasksBTN"
+                                Classes="titleBarBtn"
+                                ToolTip.Tip="Задачи"
+                                Click="TasksBTN_Click">
+                            <Button.Flyout>
+                                <Flyout Placement="Bottom">
+                                    <tasks:TaskList MaxWidth="360" MaxHeight="420" />
+                                </Flyout>
+                            </Button.Flyout>
+                            <compat:FontIcon Glyph="&#xF133;" FontSize="14" />
+                        </Button>
+                        <Button x:Name="UploadBTN"
+                                Classes="titleBarBtn"
+                                ToolTip.Tip="Загрузить">
+                            <Button.Flyout>
+                                <Flyout Placement="Bottom">
+                                    <upload:UploadList MaxWidth="360" MaxHeight="420" />
+                                </Flyout>
+                            </Button.Flyout>
+                            <compat:FontIcon Glyph="&#xE898;" FontSize="14" />
+                        </Button>
+                        <Button x:Name="ProfilesBTN"
+                                Classes="titleBarBtn"
+                                ToolTip.Tip="Профили">
+                            <Button.Flyout>
+                                <Flyout Placement="Bottom">
+                                    <login:AccountList Width="300" />
+                                </Flyout>
+                            </Button.Flyout>
+                            <compat:FontIcon Glyph="&#xE77B;" FontSize="14" />
+                        </Button>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Custom caption buttons -->
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right">
+                    <Button x:Name="MinimizeBTN"
+                            Classes="captionBtn"
+                            ToolTip.Tip="Свернуть"
+                            Click="MinimizeClick">
+                        <compat:FontIcon Glyph="&#xE921;" FontSize="10" />
+                    </Button>
+                    <Button x:Name="MaximizeBTN"
+                            Classes="captionBtn"
+                            ToolTip.Tip="Развернуть"
+                            Click="MaximizeClick">
+                        <compat:FontIcon x:Name="MaximizeIcon" Glyph="&#xE922;" FontSize="10" />
+                    </Button>
+                    <Button x:Name="CloseBTN"
+                            Classes="captionBtn captionClose"
+                            ToolTip.Tip="Закрыть"
+                            Click="CloseClick">
+                        <compat:FontIcon Glyph="&#xE8BB;" FontSize="10" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <ContentControl x:Name="ContentHost"
+                        Grid.Row="1"
+                        Margin="0" />
+    </Grid>
+</Window>

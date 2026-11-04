@@ -1,0 +1,10 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="VK_UI3.Views.ModalsPages.CustomDialog"
+        Title="Music M"
+        Width="480"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+    <ContentControl x:Name="DialogContent" Margin="16" />
+</Window>

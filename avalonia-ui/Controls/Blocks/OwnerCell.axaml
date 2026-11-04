@@ -1,0 +1,19 @@
+﻿<UserControl
+    x:Class="VK_UI3.Controls.Blocks.OwnerCell"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <StackPanel PointerPressed="StackPanel_PointerPressed"
+                Margin="15"
+                Padding="8"
+                Background="{DynamicResource LayerOnAcrylicFillColorDefaultBrush}"
+                Orientation="Horizontal">
+        <Border Background="{DynamicResource LayerOnAccentAcrylicFillColorDefaultBrush}" CornerRadius="50">
+            <Image x:Name="PhotoOwner" Width="100" Height="100" />
+        </Border>
+        <StackPanel VerticalAlignment="Center" Margin="10,0,0,0">
+            <TextBlock x:Name="TitleOwner" />
+            <TextBlock x:Name="SubtitleOwner" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

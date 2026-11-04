@@ -367,7 +367,7 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
-/VK UI3/Generated Files/WinRTEventHelpers.cs
+/winui3/Generated Files/WinRTEventHelpers.cs
 /FFmpegInteropX/Generated Files
 /Build/Unpacked
 /Build/Unpacked/net6.0/VkNet.dll

@@ -1,0 +1,28 @@
+﻿<UserControl
+    x:Class="VK_UI3.Controls.Blocks.ListVideo"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:custom="using:VK_UI3.Controls"
+    xmlns:customV="using:VK_UI3.Views.Controls"
+    x:Name="userC"
+    Margin="0,0,0,0">
+
+    <UserControl.Resources>
+        <DataTemplate x:Key="default">
+            <custom:PlaylistControl />
+        </DataTemplate>
+        <DataTemplate x:Key="compact">
+            <custom:VibeControl />
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid x:Name="gridCh" Height="Auto">
+        <customV:UniversalControl x:Name="myControl">
+            <customV:UniversalControl.ItemTemplate>
+                <DataTemplate>
+                    <custom:VideoController />
+                </DataTemplate>
+            </customV:UniversalControl.ItemTemplate>
+        </customV:UniversalControl>
+    </Grid>
+</UserControl>

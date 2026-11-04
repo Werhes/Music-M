@@ -1,0 +1,227 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:compat="using:VK_UI3.Compat"
+             x:Class="VK_UI3.Views.Settings.SettingsPage">
+    <ScrollViewer>
+        <StackPanel Margin="16,8,16,24" Spacing="0">
+            <StackPanel.Styles>
+                <Style Selector="Border.settingsCard">
+                    <Setter Property="Margin" Value="0,0,0,8" />
+                    <Setter Property="Padding" Value="14" />
+                    <Setter Property="CornerRadius" Value="4" />
+                    <Setter Property="Background" Value="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}" />
+                </Style>
+                <Style Selector="Expander">
+                    <Setter Property="Margin" Value="0,0,0,8" />
+                    <Setter Property="HorizontalAlignment" Value="Stretch" />
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                </Style>
+            </StackPanel.Styles>
+
+            <Expander IsExpanded="False">
+                <Expander.Header>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <compat:FontIcon Glyph="&#xE8F1;" FontSize="16" VerticalAlignment="Center" />
+                        <TextBlock Text="Общие настройки" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Expander.Header>
+                <StackPanel Spacing="8" Margin="0,8,0,0">
+                    <Border Classes="settingsCard">
+                        <ToggleSwitch x:Name="HideTrayToggle"
+                                      Content="Скрывать в трей при закрытии"
+                                      IsCheckedChanged="HideTrayToggle_IsCheckedChanged"
+                                      ToolTip.Tip="Скрывает приложение в системный трей вместо полного закрытия при нажатии на кнопку закрытия" />
+                    </Border>
+                    <Border Classes="settingsCard">
+                        <CheckBox x:Name="AutoUpdateCheck"
+                                  Content="Автоматически проверять обновления"
+                                  IsCheckedChanged="AutoUpdateCheck_IsCheckedChanged"
+                                  ToolTip.Tip="При включении приложение автоматически проверяет наличие обновлений при запуске" />
+                    </Border>
+                    <Border Classes="settingsCard">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Text="Текущая версия:" VerticalAlignment="Center" Opacity="0.85" />
+                            <TextBlock x:Name="VersionText" VerticalAlignment="Center" FontWeight="SemiBold" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Expander>
+
+            <Expander IsExpanded="False">
+                <Expander.Header>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <compat:FontIcon Glyph="&#xE7F4;" FontSize="16" VerticalAlignment="Center" />
+                        <TextBlock Text="Внешний вид и анимации" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Expander.Header>
+                <StackPanel Spacing="8" Margin="0,8,0,0">
+                    <Border Classes="settingsCard">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Стиль фона" FontWeight="SemiBold" />
+                            <ComboBox x:Name="BackDropCombo"
+                                      HorizontalAlignment="Stretch"
+                                      SelectionChanged="BackDropCombo_SelectionChanged"
+                                      ToolTip.Tip="Выбирает стиль фонового оформления окна">
+                                <ComboBoxItem Content="null" Tag="null" />
+                                <ComboBoxItem Content="Mica (Base)" Tag="mica_base" />
+                                <ComboBoxItem Content="Mica (BaseAlt)" Tag="mica_basealt" />
+                                <ComboBoxItem Content="Акрил (Default)" Tag="acrylic_default" />
+                                <ComboBoxItem Content="Прозрачный" Tag="transparent" />
+                            </ComboBox>
+                        </StackPanel>
+                    </Border>
+                    <Border Classes="settingsCard">
+                        <ToggleSwitch x:Name="NavAnimationsToggle"
+                                      Content="Отключить анимации переходов"
+                                      IsCheckedChanged="NavAnimationsToggle_IsCheckedChanged"
+                                      ToolTip.Tip="Включает или выключает анимации при переходе между разделами. Отключение анимаций может ускорить восприятие загрузки." />
+                    </Border>
+                </StackPanel>
+            </Expander>
+
+            <Expander IsExpanded="False">
+                <Expander.Header>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <compat:FontIcon Glyph="&#xE8F2;" FontSize="16" VerticalAlignment="Center" />
+                        <TextBlock Text="Интеграции" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Expander.Header>
+                <StackPanel Spacing="8" Margin="0,8,0,0">
+                    <Border Classes="settingsCard">
+                        <ToggleSwitch x:Name="DiscordToggle"
+                                      Content="Отключить интеграцию с Discord"
+                                      IsCheckedChanged="DiscordToggle_IsCheckedChanged"
+                                      ToolTip.Tip="Отключает отображение информации о воспроизводимой музыке в статусе Discord" />
+                    </Border>
+                </StackPanel>
+            </Expander>
+
+            <Expander IsExpanded="False">
+                <Expander.Header>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <compat:FontIcon Glyph="&#xE8D6;" FontSize="16" VerticalAlignment="Center" />
+                        <TextBlock Text="Воспроизведение и аудио" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Expander.Header>
+                <StackPanel Spacing="8" Margin="0,8,0,0">
+                    <Border Classes="settingsCard">
+                        <ToggleSwitch x:Name="BetterPlayerToggle"
+                                      Content="(ALPHA) Включить BetterPlayer"
+                                      IsCheckedChanged="BetterPlayerToggle_IsCheckedChanged"
+                                      ToolTip.Tip="Включает альфа-плеер в нижней панели в стиле MusicX" />
+                    </Border>
+                </StackPanel>
+            </Expander>
+
+            <Expander IsExpanded="False">
+                <Expander.Header>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <compat:FontIcon Glyph="&#xE8D5;" FontSize="16" VerticalAlignment="Center" />
+                        <TextBlock Text="Кэш и память" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Expander.Header>
+                <StackPanel Spacing="8" Margin="0,8,0,0">
+                    <Border Classes="settingsCard">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="Кеш изображений" FontWeight="SemiBold" />
+                            <ToggleSwitch x:Name="ImageCacheToggle"
+                                          Content="Кеширование изображений"
+                                          IsCheckedChanged="ImageCacheToggle_IsCheckedChanged" />
+                            <TextBlock Text="Максимум одновременных загрузок" />
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Slider x:Name="MaxDownloadsSlider"
+                                        Minimum="1" Maximum="50"
+                                        TickFrequency="1" IsSnapToTickEnabled="True"
+                                        ValueChanged="MaxDownloadsSlider_ValueChanged" />
+                                <TextBlock x:Name="MaxDownloadsValue" Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" MinWidth="28" />
+                            </Grid>
+                            <ToggleSwitch x:Name="DownloadQueueToggle"
+                                          Content="Очередь загрузки изображений"
+                                          IsCheckedChanged="DownloadQueueToggle_IsCheckedChanged" />
+                            <TextBlock Text="Максимум файлов в кеше" />
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Slider x:Name="MaxFilesSlider"
+                                        Minimum="100" Maximum="50000"
+                                        TickFrequency="100" IsSnapToTickEnabled="True"
+                                        ValueChanged="MaxFilesSlider_ValueChanged" />
+                                <TextBlock x:Name="MaxFilesValue" Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" MinWidth="48" />
+                            </Grid>
+                            <ToggleSwitch x:Name="AutoClearCacheToggle"
+                                          Content="Очищать кеш изображений при запуске"
+                                          IsCheckedChanged="AutoClearCacheToggle_IsCheckedChanged" />
+                            <Button x:Name="ClearCacheButton"
+                                    Content="Очистить кеш изображений"
+                                    HorizontalAlignment="Left"
+                                    Click="ClearCacheButton_Click" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="settingsCard">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="Кеш в памяти" FontWeight="SemiBold" />
+                            <ToggleSwitch x:Name="MemoryCacheToggle"
+                                          Content="Кеширование в памяти"
+                                          IsCheckedChanged="MemoryCacheToggle_IsCheckedChanged" />
+                            <TextBlock Text="Время жизни кеша (минут)" />
+                            <Grid ColumnDefinitions="*,Auto,Auto">
+                                <Slider x:Name="MemoryTimeSlider"
+                                        Minimum="1" Maximum="1440"
+                                        TickFrequency="1" IsSnapToTickEnabled="True"
+                                        ValueChanged="MemoryTimeSlider_ValueChanged" />
+                                <TextBlock x:Name="MemoryTimeValue" Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" MinWidth="36" />
+                                <TextBlock Grid.Column="2" Text="мин" VerticalAlignment="Center" Margin="6,0,0,0" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="settingsCard">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="Кеш фотографий" FontWeight="SemiBold" />
+                            <TextBlock Text="Размер кеша фотографий" />
+                            <Grid ColumnDefinitions="*,Auto,Auto">
+                                <Slider x:Name="PhotoCacheSlider"
+                                        Minimum="10" Maximum="10000"
+                                        TickFrequency="10" IsSnapToTickEnabled="True"
+                                        ValueChanged="PhotoCacheSlider_ValueChanged" />
+                                <TextBlock x:Name="PhotoCacheValue" Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" MinWidth="48" />
+                                <TextBlock Grid.Column="2" Text="МБ" VerticalAlignment="Center" Margin="6,0,0,0" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="settingsCard">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Информация" FontWeight="SemiBold" />
+                            <TextBlock FontSize="12" Opacity="0.8" TextWrapping="Wrap"
+                                       Text="Изменения настроек кеширования изображений вступают в силу сразу. Настройки кеша в памяти применяются при создании новых экземпляров." />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Expander>
+
+            <Expander IsExpanded="False">
+                <Expander.Header>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <compat:FontIcon Glyph="&#xE950;" FontSize="16" VerticalAlignment="Center" />
+                        <TextBlock Text="Dev-функции" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Expander.Header>
+                <StackPanel Spacing="8" Margin="0,8,0,0">
+                    <Border Classes="settingsCard">
+                        <ToggleSwitch x:Name="DevFeaturesToggle"
+                                      Content="Включить dev-функции"
+                                      IsCheckedChanged="DevFeaturesToggle_IsCheckedChanged"
+                                      ToolTip.Tip="Включает раздел с dev-функциями в навигации приложения" />
+                    </Border>
+                </StackPanel>
+            </Expander>
+
+            <Button Content="Music M в telegram"
+                    HorizontalAlignment="Center"
+                    Margin="0,12,0,0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Click="TelegramLink_Click" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

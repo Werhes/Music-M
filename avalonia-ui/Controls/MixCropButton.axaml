@@ -1,0 +1,64 @@
+﻿<UserControl
+    x:Class="VK_UI3.Controls.MixCropButton"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:anim="using:VK_UI3.Helpers.Animations"
+    Width="248"
+    Height="60"
+    Margin="3,0,0,0"
+    PointerEntered="UserControl_PointerEntered"
+    PointerExited="UserControl_PointerExited"
+    PointerPressed="UserControl_PointerPressed">
+
+    <Border CornerRadius="8" ClipToBounds="True">
+        <Grid Background="{DynamicResource LayerOnAccentAcrylicFillColorDefaultBrush}">
+            <Grid>
+                <FontIcon Glyph="&#xE90B;" />
+                <Grid x:Name="fadeOp"
+                      Width="250"
+                      Height="200"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"
+                      Background="{DynamicResource LayerOnAccentAcrylicFillColorDefaultBrush}"
+                      Opacity="0">
+                    <anim:GridImagesCustom x:Name="GridThumbs"
+                                           Width="250"
+                                           Height="60"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           Stretch="UniformToFill" />
+                </Grid>
+            </Grid>
+
+            <StackPanel Margin="10"
+                        HorizontalAlignment="Left"
+                        Background="{DynamicResource CustomAcrylicInAppBrush}"
+                        CornerRadius="8"
+                        Orientation="Vertical">
+                <TextBlock x:Name="Title"
+                           MaxHeight="20"
+                           Margin="8"
+                           FontSize="20"
+                           Foreground="AntiqueWhite"
+                           TextTrimming="CharacterEllipsis"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+
+            <Grid Padding="10" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <Border x:Name="btnGrid"
+                        Width="35"
+                        Height="35"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Bottom"
+                        Background="{DynamicResource SystemControlBackgroundAltMediumHighBrush}"
+                        CornerRadius="100"
+                        Opacity="0">
+                    <FontIcon x:Name="PlayPause"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              Glyph="&#xF5B0;" />
+                </Border>
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>

@@ -1,0 +1,7 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="VK_UI3.Controllers.AccountController">
+    <StackPanel Orientation="Horizontal" Spacing="8" Margin="8">
+        <TextBlock x:Name="NameText" VerticalAlignment="Center" Text="Аккаунт" />
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,32 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="VK_UI3.Views.LogViewerWindow"
+        Title="Логи приложения"
+        Width="700"
+        Height="500"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="16" RowDefinitions="Auto,*,Auto">
+        <TextBlock Text="Логи Music M"
+                   TextWrapping="Wrap"
+                   Margin="0,0,0,8" />
+        <Border Grid.Row="1"
+                Background="{DynamicResource CardBackgroundFillColorDefault}"
+                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                Padding="8">
+            <ScrollViewer x:Name="LogScrollViewer">
+                <TextBox x:Name="LogTextBlock"
+                         IsReadOnly="True"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         BorderThickness="0"
+                         Background="Transparent" />
+            </ScrollViewer>
+        </Border>
+        <Button Grid.Row="2"
+                Margin="0,12,0,0"
+                HorizontalAlignment="Right"
+                Content="Закрыть"
+                Click="Close_Click" />
+    </Grid>
+</Window>

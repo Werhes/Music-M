@@ -1,0 +1,15 @@
+﻿<UserControl
+    x:Class="VK_UI3.Controls.Blocks.ListTracksFull"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:custom="using:VK_UI3.Controls"
+    Margin="-16,0,-16,0">
+
+    <ItemsControl x:Name="TrackListView" Padding="0">
+        <ItemsControl.ItemTemplate>
+            <DataTemplate>
+                <custom:TrackControl Margin="0,0,0,8" />
+            </DataTemplate>
+        </ItemsControl.ItemTemplate>
+    </ItemsControl>
+</UserControl>

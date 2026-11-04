@@ -1,0 +1,15 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="VK_UI3.Views.WaitView">
+    <Grid>
+        <ContentControl x:Name="frameSection" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+        <StackPanel x:Name="LoadingOverlay"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="12"
+                    ZIndex="5">
+            <ProgressBar IsIndeterminate="True" Width="200" />
+            <TextBlock HorizontalAlignment="Center" Opacity="0.7" Text="Загрузка..." />
+        </StackPanel>
+    </Grid>
+</UserControl>

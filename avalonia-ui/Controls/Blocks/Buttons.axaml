@@ -1,0 +1,14 @@
+﻿<UserControl
+    x:Class="VK_UI3.Controls.Blocks.Buttons"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Margin="16,0,16,-15">
+
+    <ItemsControl x:Name="gridV">
+        <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal" />
+            </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+    </ItemsControl>
+</UserControl>

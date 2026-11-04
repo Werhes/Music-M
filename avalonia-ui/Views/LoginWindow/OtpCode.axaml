@@ -1,0 +1,13 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="VK_UI3.Views.LoginWindow.OtpCode">
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12" Width="320">
+        <TextBlock Text="Код подтверждения" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Center" />
+        <TextBlock x:Name="InfoText" TextWrapping="Wrap" Opacity="0.8" TextAlignment="Center" />
+        <TextBox x:Name="CodeBox" Watermark="Код" Height="36" KeyDown="CodeBox_KeyDown" />
+        <TextBlock x:Name="errorTextBlock" Foreground="#FFFF6B6B" TextWrapping="Wrap" IsVisible="False" />
+        <Button Content="Подтвердить" HorizontalAlignment="Stretch" Height="36" Click="SubmitButton_Click" />
+        <Button x:Name="AnotherButton" Content="Другой способ" HorizontalAlignment="Stretch" Height="36"
+                IsVisible="False" Click="AnotherButton_Click" />
+    </StackPanel>
+</UserControl>

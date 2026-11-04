@@ -1,0 +1,76 @@
+﻿<UserControl
+    x:Class="VK_UI3.Views.Controls.UniversalControl"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:VK_UI3.Views.Controls"
+    Margin="0,0,0,0">
+
+    <UserControl.Resources>
+        <DataTemplate x:Key="default">
+            <local:PlaylistControl />
+        </DataTemplate>
+        <DataTemplate x:Key="compact">
+            <local:VibeControl />
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid
+        x:Name="gridCh"
+        Height="Auto"
+        PointerEntered="gridCh_PointerEntered"
+        PointerExited="gridCh_PointerExited">
+        <local:CustomGridView
+            x:Name="gridV"
+            Margin="20,0,20,0"
+            HorizontalScrollBarVisibility="Visible"
+            VerticalScrollBarVisibility="Disabled" />
+
+        <Grid
+            x:Name="LeftGrid"
+            Width="50"
+            Height="50"
+            HorizontalAlignment="Left"
+            Background="{DynamicResource SystemControlBackgroundAltMediumHighBrush}"
+            CornerRadius="50"
+            Opacity="0"
+            IsVisible="False">
+            <Button
+                x:Name="ScrollLeft"
+                Width="50"
+                Height="50"
+                CornerRadius="50"
+                Click="ScrollLeft_Click"
+                HorizontalContentAlignment="Center"
+                VerticalContentAlignment="Center">
+                <TextBlock
+                    Text="&#xE76B;"
+                    FontFamily="{DynamicResource SegoeFluentIcons}"
+                    FontSize="16" />
+            </Button>
+        </Grid>
+
+        <Grid
+            x:Name="RightGrid"
+            Width="50"
+            Height="50"
+            HorizontalAlignment="Right"
+            Background="{DynamicResource SystemControlBackgroundAltMediumHighBrush}"
+            CornerRadius="50"
+            Opacity="0"
+            IsVisible="False">
+            <Button
+                x:Name="ScrollRight"
+                Width="50"
+                Height="50"
+                CornerRadius="50"
+                Click="ScrollRight_Click"
+                HorizontalContentAlignment="Center"
+                VerticalContentAlignment="Center">
+                <TextBlock
+                    Text="&#xE76C;"
+                    FontFamily="{DynamicResource SegoeFluentIcons}"
+                    FontSize="16" />
+            </Button>
+        </Grid>
+    </Grid>
+</UserControl>

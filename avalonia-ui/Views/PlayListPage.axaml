@@ -1,0 +1,40 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:compat="using:VK_UI3.Compat"
+             x:Class="VK_UI3.Views.PlayListPage">
+    <ScrollViewer x:Name="RootScroll" ScrollChanged="RootScroll_ViewChanged">
+        <StackPanel Margin="16" Spacing="16">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                <Border Width="180" Height="180" CornerRadius="8" ClipToBounds="True"
+                        Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}">
+                    <Grid x:Name="GridThumbs">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <compat:FontIcon x:Name="CoverGlyph" Glyph="&#xE93C;" FontSize="48"
+                                         Grid.RowSpan="2" Grid.ColumnSpan="2"
+                                         HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.35" />
+                        <Image x:Name="CoverImage" Stretch="UniformToFill"
+                               Grid.RowSpan="2" Grid.ColumnSpan="2" />
+                    </Grid>
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="8">
+                    <TextBlock x:Name="TitleText" FontSize="28" FontWeight="SemiBold" TextWrapping="Wrap" />
+                    <TextBlock x:Name="OwnerText" Opacity="0.8" TextWrapping="Wrap" IsVisible="False" />
+                    <TextBlock x:Name="SubtitleText" Opacity="0.65" TextWrapping="Wrap" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="PlayAllButton" Content="Слушать" Click="PlayAllButton_Click" />
+                        <Button x:Name="ShuffleButton" Content="Перемешать" Click="ShuffleButton_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+            <ItemsControl x:Name="TracksList" />
+            <ProgressBar x:Name="MoreLoading" IsIndeterminate="True" IsVisible="False" Height="3" Margin="0,8" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

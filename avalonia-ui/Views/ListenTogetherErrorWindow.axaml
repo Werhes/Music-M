@@ -1,0 +1,27 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="VK_UI3.Views.ListenTogetherErrorWindow"
+        Title="Ошибка совместного прослушивания"
+        Width="520"
+        Height="420"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="16" RowDefinitions="Auto,*">
+        <TextBlock Text="Произошла ошибка при подключении к серверу совместного прослушивания."
+                   TextWrapping="Wrap"
+                   Margin="0,0,0,12" />
+        <Border Grid.Row="1"
+                Background="{DynamicResource CardBackgroundFillColorDefault}"
+                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                Padding="8">
+            <ScrollViewer>
+                <TextBox x:Name="LogTextBlock"
+                         IsReadOnly="True"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         BorderThickness="0"
+                         Background="Transparent" />
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Window>

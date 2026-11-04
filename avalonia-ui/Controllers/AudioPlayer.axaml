@@ -1,0 +1,136 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:compat="using:VK_UI3.Compat"
+             xmlns:converters="using:VK_UI3.Converters"
+             x:Class="VK_UI3.Controllers.AudioPlayer"
+             x:Name="pageRa"
+             IsVisible="False"
+             PointerEntered="Page_PointerEntered"
+             PointerExited="Page_PointerExited">
+
+    <UserControl.Resources>
+        <converters:SecondsToTimeConverter x:Key="SecondsToTimeConverter" />
+        <converters:LongToDoubleConverter x:Key="LongToDoubleConverter" />
+    </UserControl.Resources>
+
+    <Grid x:Name="RootGrid">
+        <Canvas x:Name="MyCanvas" Height="50" VerticalAlignment="Top">
+            <Grid x:Name="sliderTrackGridUP"
+                  Canvas.Left="0"
+                  Canvas.Top="0"
+                  Opacity="0"
+                  Margin="10">
+                <Border Background="{DynamicResource AcrylicInAppFillColorBaseBrush}" CornerRadius="8">
+                    <Grid Margin="8,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="textBlock"
+                                   Grid.Column="0"
+                                   Margin="8,0"
+                                   VerticalAlignment="Center"
+                                   Text="{Binding TrackPositionMs, Converter={StaticResource SecondsToTimeConverter}}" />
+                        <Slider x:Name="VolumeSlider"
+                                Grid.Column="1"
+                                Minimum="0"
+                                VerticalAlignment="Center"
+                                PropertyChanged="VolumeSlider_PropertyChanged" />
+                        <TextBlock Grid.Column="2"
+                                   Margin="8,0"
+                                   VerticalAlignment="Center"
+                                   Text="{Binding TrackDurationMs, Converter={StaticResource SecondsToTimeConverter}}" />
+                    </Grid>
+                </Border>
+            </Grid>
+        </Canvas>
+
+        <Border x:Name="RedRectangle"
+                Width="0"
+                HorizontalAlignment="Left"
+                Background="{DynamicResource AccentAAFillColorDisabledBrush}" />
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="75" />
+                <ColumnDefinition Width="150" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    Width="60"
+                    Height="60"
+                    Margin="6"
+                    Background="{DynamicResource CardBackgroundFillColorDefault}"
+                    CornerRadius="8"
+                    PointerPressed="Grid_PointerPressed">
+                <Panel>
+                    <compat:FontIcon Glyph="&#xEC4F;" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <Image x:Name="ImageThumb" />
+                </Panel>
+            </Border>
+
+            <Grid Grid.Column="1" Margin="0,6,8,6" PointerPressed="Grid_PointerPressed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <StackPanel x:Name="TitleClipGrid" Grid.Row="0" VerticalAlignment="Bottom" Orientation="Horizontal">
+                    <TextBlock x:Name="TitleTextBlock" TextTrimming="None" TextWrapping="NoWrap" />
+                </StackPanel>
+                <StackPanel x:Name="ArtistClipGrid" Grid.Row="1" VerticalAlignment="Top" Orientation="Horizontal">
+                    <TextBlock x:Name="ArtistTextBlock" Opacity="0.6" TextTrimming="None" TextWrapping="NoWrap" />
+                </StackPanel>
+            </Grid>
+
+            <StackPanel Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                <Button x:Name="repeatBTN" Width="35" Height="35" Padding="0" Background="Transparent" Click="repeatBTN_Click">
+                    <compat:FontIcon x:Name="repeatBTNIcon" FontSize="14" Glyph="&#xE8B1;" />
+                </Button>
+                <Button x:Name="PreviousBTN" Width="35" Height="35" Padding="0" Background="Transparent" Click="PreviousBTN_Click">
+                    <compat:FontIcon FontSize="12" Glyph="&#xE100;" />
+                </Button>
+                <Button x:Name="PlayPauseBTN" Width="40" Height="40" Padding="0" Background="Transparent" Click="Button_Play_Click">
+                    <compat:FontIcon x:Name="PlayBTN" FontSize="14" Glyph="&#xE102;" />
+                </Button>
+                <Button x:Name="NextBTN" Width="35" Height="35" Padding="0" Background="Transparent" Click="NextBTN_Click">
+                    <compat:FontIcon FontSize="12" Glyph="&#xE101;" />
+                </Button>
+                <Button Width="36" Height="36" Padding="0" Background="Transparent">
+                    <compat:SymbolIcon Symbol="Volume" />
+                    <Button.Flyout>
+                        <Flyout>
+                            <Slider x:Name="SoundSlider" Width="150" Minimum="0" Maximum="100" />
+                        </Flyout>
+                    </Button.Flyout>
+                </Button>
+            </StackPanel>
+
+            <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="4" Margin="0,0,8,0">
+                <Button x:Name="openLirycBTN" Width="32" Height="32" Padding="0" Background="Transparent" Click="openLirycBTN_Click">
+                    <TextBlock Text="T" />
+                </Button>
+                <Button x:Name="OpenEqalizer" Width="32" Height="32" Padding="0" Background="Transparent">
+                    <compat:FontIcon Glyph="&#xE9E9;" />
+                </Button>
+                <Button x:Name="goToPlayListBTN" Width="32" Height="32" Padding="0" Background="Transparent" Click="goToPlayList_Click">
+                    <compat:SymbolIcon Symbol="List" />
+                </Button>
+                <Button x:Name="TranslatetoStatus" Width="32" Height="32" Padding="0" Background="Transparent" Click="TranslatetoStatus_Click">
+                    <compat:FontIcon x:Name="StatusBTNIcon" FontSize="12" Glyph="&#xE77D;" />
+                </Button>
+                <Button x:Name="trackDoingBTN" Width="32" Height="32" Padding="0" Background="Transparent" Click="trackDoingBTN_Click">
+                    <compat:FontIcon Glyph="&#xE712;" />
+                </Button>
+                <Button x:Name="listenTogetherBTN" Width="32" Height="32" Padding="0" Background="Transparent">
+                    <Image Width="20" Height="20" Source="/Assets/UIs/ic_fluent_people_24_regular.png" Stretch="Uniform" />
+                </Button>
+                <Button x:Name="openFullScreenBTN" Width="32" Height="32" Padding="0" Background="Transparent" Click="OpenFullScreen_Click">
+                    <compat:FontIcon Glyph="&#xE740;" />
+                </Button>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

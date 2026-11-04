@@ -1,0 +1,9 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:compat="using:VK_UI3.Compat"
+             x:Class="VK_UI3.Controllers.NavMenuController">
+    <StackPanel Orientation="Horizontal" Spacing="8" Margin="8,4">
+        <compat:FontIcon FontSize="16" Glyph="{Binding navSettings.Icon}" />
+        <TextBlock VerticalAlignment="Center" Text="{Binding navSettings.MyMusicItem}" />
+    </StackPanel>
+</UserControl>

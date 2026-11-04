@@ -1,0 +1,24 @@
+﻿<UserControl
+    x:Class="VK_UI3.Views.Controls.BlockButtonView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid>
+        <Button x:Name="rootButton"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                CornerRadius="8"
+                Click="Button_Click" />
+
+        <StackPanel HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    IsHitTestVisible="False"
+                    Orientation="Horizontal">
+            <SymbolIcon x:Name="symbolIcon" Symbol="Accept" />
+            <TextBlock x:Name="text"
+                       Margin="8,0,0,0"
+                       VerticalAlignment="Center"
+                       Text="" />
+        </StackPanel>
+    </Grid>
+</UserControl>

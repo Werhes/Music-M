@@ -1,0 +1,155 @@
+﻿<UserControl
+    x:Class="VK_UI3.Controls.TrackControl"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:compat="using:VK_UI3.Compat"
+    xmlns:local="using:VK_UI3.Controls"
+    x:Name="UCcontrol"
+    Width="Auto"
+    PointerEntered="UCcontrol_PointerEntered"
+    PointerExited="UCcontrol_PointerExited"
+    Tapped="UCcontrol_Tapped">
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="SystemControlFocusVisualPrimaryBrush" Color="#FFFFFFFF" />
+        <SolidColorBrush x:Key="SystemControlFocusVisualSecondaryBrush" Color="#FF000000" />
+    </UserControl.Resources>
+
+    <Grid>
+        <Border
+            x:Name="SelectedGrid"
+            Background="{DynamicResource AccentAAFillColorDefaultBrush}"
+            CornerRadius="5"
+            Opacity="0" />
+        <Border
+            x:Name="BorderSelectedGrid"
+            BorderBrush="{DynamicResource AccentAAFillColorDefaultBrush}"
+            BorderThickness="3"
+            CornerRadius="3"
+            Opacity="0" />
+
+        <Border
+            x:Name="Card"
+            Width="Auto"
+            Margin="0"
+            Background="{DynamicResource LayerOnAccentAcrylicFillColorDefaultBrush}"
+            BorderBrush="{DynamicResource ApplicationForegroundThemeBrush}"
+            BorderThickness="0"
+            CornerRadius="5">
+
+            <Grid RowDefinitions="*,Auto">
+                <Grid HorizontalAlignment="Stretch">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid Grid.Column="0" Margin="8,6.5,6,6" VerticalAlignment="Center">
+                        <Border
+                            Width="45"
+                            Height="45"
+                            Background="{DynamicResource LayerOnMicaBaseAltFillColorDefaultBrush}"
+                            CornerRadius="5"
+                            ClipToBounds="True">
+                            <Grid>
+                                <compat:FontIcon
+                                    Foreground="{DynamicResource TextOnAccentFillColorSelectedText}"
+                                    Glyph="&#xEC4F;"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center" />
+
+                                <Grid x:Name="ImageThumbGrid" Opacity="0">
+                                    <Image x:Name="ImageThumb" Opacity="0" Stretch="UniformToFill" />
+                                </Grid>
+
+                                <TextBlock x:Name="chartState" Margin="2,0,0,0" FontSize="13" />
+
+                                <Grid
+                                    x:Name="GridPlayIcon"
+                                    Background="{DynamicResource CustomAcrylicInAppBrush}"
+                                    Opacity="0">
+                                    <compat:SymbolIcon
+                                        x:Name="PlayBTN"
+                                        Foreground="{DynamicResource TextOnAccentFillColorSelectedText}"
+                                        Symbol="Play"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center" />
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </Grid>
+
+                    <Grid x:Name="ChartGrid" Grid.Column="1" IsVisible="False">
+                        <Rectangle
+                            Width="25"
+                            Height="25"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Fill="Black"
+                            Opacity="0.2"
+                            RadiusX="100"
+                            RadiusY="100" />
+                        <TextBlock
+                            x:Name="ChartPositionText"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontWeight="Black"
+                            Text="1"
+                            TextTrimming="CharacterEllipsis"
+                            TextWrapping="Wrap" />
+                    </Grid>
+
+                    <StackPanel
+                        x:Name="TextsPanel"
+                        Grid.Column="2"
+                        Margin="5,0,0,0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition x:Name="colDefs" Width="0" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock
+                                x:Name="Title"
+                                Grid.Column="0"
+                                HorizontalAlignment="Left"
+                                FontSize="16"
+                                FontWeight="SemiBold"
+                                Text="Музыка качает"
+                                TextTrimming="CharacterEllipsis" />
+
+                            <TextBlock
+                                x:Name="Subtitle"
+                                Grid.Column="1"
+                                Margin="5,3,2,0"
+                                Opacity="0.3"
+                                Text="Subtitle"
+                                TextTrimming="CharacterEllipsis" />
+                        </Grid>
+                        <TextBlock
+                            x:Name="Artists"
+                            Margin="0,2,0,0"
+                            HorizontalAlignment="Left"
+                            FontSize="11"
+                            Opacity="0.6"
+                            Text="Artist"
+                            TextTrimming="CharacterEllipsis"
+                            TextWrapping="NoWrap" />
+                    </StackPanel>
+
+                    <TextBlock
+                        x:Name="Time"
+                        Grid.Column="3"
+                        Margin="3,0,25,0"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Opacity="0.5"
+                        Text="02:20" />
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

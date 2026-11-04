@@ -1,0 +1,123 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:compat="using:VK_UI3.Compat"
+             xmlns:controllers="using:VK_UI3.Controllers"
+             xmlns:modals="using:VK_UI3.Views.ModalsPages"
+             x:Class="VK_UI3.Views.MainView">
+    <Grid RowDefinitions="*,Auto">
+        <Grid Grid.Row="0">
+            <SplitView x:Name="NavSplit"
+                       IsPaneOpen="True"
+                       DisplayMode="CompactInline"
+                       PanePlacement="Left"
+                       OpenPaneLength="240"
+                       CompactPaneLength="56"
+                       Background="Transparent">
+                <SplitView.Pane>
+                    <Border Background="#12FFFFFF"
+                            BorderBrush="#18FFFFFF"
+                            BorderThickness="0,0,1,0">
+                        <DockPanel>
+                            <ListBox x:Name="NavMenu"
+                                     DockPanel.Dock="Top"
+                                     Background="Transparent"
+                                     SelectionChanged="NavMenu_SelectionChanged"
+                                     Margin="6,8,6,8">
+                                <ListBox.Styles>
+                                    <Style Selector="ListBoxItem">
+                                        <Setter Property="Padding" Value="10,8" />
+                                        <Setter Property="Margin" Value="0,1" />
+                                        <Setter Property="CornerRadius" Value="6" />
+                                        <Setter Property="MinHeight" Value="40" />
+                                    </Style>
+                                </ListBox.Styles>
+
+                                <ListBoxItem Tag="my">
+                                    <StackPanel Orientation="Horizontal" Spacing="12">
+                                        <compat:FontIcon Glyph="&#xEC4F;" FontSize="16" />
+                                        <TextBlock Text="Моя музыка" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </ListBoxItem>
+                                <ListBoxItem Tag="mylists">
+                                    <StackPanel Orientation="Horizontal" Spacing="12">
+                                        <compat:FontIcon Glyph="&#xE93C;" FontSize="16" />
+                                        <TextBlock Text="Мои плейлисты" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </ListBoxItem>
+                                <ListBoxItem Tag="playlists">
+                                    <StackPanel Orientation="Horizontal" Spacing="12">
+                                        <compat:FontIcon Glyph="&#xEB51;" FontSize="16" />
+                                        <TextBlock Text="Плейлисты" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </ListBoxItem>
+                                <ListBoxItem Tag="friends">
+                                    <StackPanel Orientation="Horizontal" Spacing="12">
+                                        <compat:FontIcon Glyph="&#xE716;" FontSize="16" />
+                                        <TextBlock Text="Музыка друзей" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </ListBoxItem>
+                                <ListBoxItem Tag="attachments">
+                                    <StackPanel Orientation="Horizontal" Spacing="12">
+                                        <compat:FontIcon Glyph="&#xE8F2;" FontSize="16" />
+                                        <TextBlock Text="Вложения" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </ListBoxItem>
+                                <ListBoxItem Tag="foryou">
+                                    <StackPanel Orientation="Horizontal" Spacing="12">
+                                        <compat:FontIcon Glyph="&#xE8FD;" FontSize="16" />
+                                        <TextBlock Text="Для Вас" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </ListBoxItem>
+                                <ListBoxItem x:Name="DevFeaturesNavItem"
+                                             Tag="dev"
+                                             IsVisible="False">
+                                    <StackPanel Orientation="Horizontal" Spacing="12">
+                                        <compat:FontIcon Glyph="&#xE90F;" FontSize="16" />
+                                        <TextBlock Text="Dev-функции" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </ListBoxItem>
+                                <ListBoxItem Tag="settings">
+                                    <StackPanel Orientation="Horizontal" Spacing="12">
+                                        <compat:FontIcon Glyph="&#xE713;" FontSize="16" />
+                                        <TextBlock Text="Настройки" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </ListBoxItem>
+                            </ListBox>
+                        </DockPanel>
+                    </Border>
+                </SplitView.Pane>
+
+                <Grid Background="Transparent">
+                    <ContentControl x:Name="ContentFrame" Margin="0,0,0,0" />
+                    <modals:LyricsPage x:Name="LyricPage"
+                                       IsVisible="False"
+                                       ZIndex="10" />
+                    <modals:EqualizerControl x:Name="EqualizerControlPage"
+                                             IsVisible="False"
+                                             ZIndex="11" />
+                    <Border x:Name="SectionViewPageNowPlayingList"
+                            Background="{DynamicResource CardBackgroundFillColorDefault}"
+                            IsVisible="False"
+                            ZIndex="12">
+                        <TextBlock Margin="16"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Center"
+                                   Opacity="0.6"
+                                   Text="Очередь воспроизведения" />
+                    </Border>
+                </Grid>
+            </SplitView>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Border x:Name="StandardPlayerFrame"
+                    BorderBrush="#22FFFFFF"
+                    BorderThickness="0,1,0,0"
+                    Background="#10FFFFFF">
+                <controllers:AudioPlayer />
+            </Border>
+            <controllers:BetterPlayer x:Name="BetterPlayerCtrl"
+                                      IsVisible="False" />
+        </Grid>
+    </Grid>
+</UserControl>

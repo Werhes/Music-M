@@ -1,0 +1,11 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="VK_UI3.Views.ModalsPages.LyricsPage">
+    <Grid RowDefinitions="Auto,*" Margin="16">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <ComboBox x:Name="GeniusToggle" Width="140" />
+            <ToggleSwitch x:Name="AutoScrollToggle" OnContent="Автоскролл" OffContent="Автоскролл" />
+        </StackPanel>
+        <ListBox x:Name="ListLyrics" Grid.Row="1" Margin="0,12,0,0" />
+    </Grid>
+</UserControl>

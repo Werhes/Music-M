@@ -1,0 +1,5 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="VK_UI3.Views.Settings.ConfettiSettingsExpander">
+    <TextBlock Text="ConfettiSettingsExpander" Margin="16" Opacity="0.65" />
+</UserControl>

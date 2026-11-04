@@ -20,7 +20,7 @@
 #endif
 
 #ifndef SourceDir
-  #define SourceDir "..\VK UI3\bin\x64\Unpacked"
+  #define SourceDir "..\winui3\bin\x64\Unpacked"
 #endif
 
 #ifndef MyAppOutputDir
@@ -66,7 +66,7 @@ PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
 OutputDir={#MyAppOutputDir}
 OutputBaseFilename={#MyAppOutputBase}_{#MyAppVersion}_{#MyExeSuffix}
-SetupIconFile=..\VK UI3\icon.ico
+SetupIconFile=..\winui3\icon.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 Compression=lzma2
 SolidCompression=yes

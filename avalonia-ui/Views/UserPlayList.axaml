@@ -1,0 +1,10 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="VK_UI3.Views.UserPlayList">
+    <DockPanel Margin="16">
+        <TextBlock x:Name="HeaderText" DockPanel.Dock="Top" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,12" Text="Плейлисты" />
+        <ScrollViewer>
+            <ItemsControl x:Name="PlaylistsList" />
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

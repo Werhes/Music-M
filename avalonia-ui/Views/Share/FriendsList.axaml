@@ -1,0 +1,14 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="VK_UI3.Views.Share.FriendsList">
+    <DockPanel Margin="16">
+        <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,12">
+            <TextBlock Text="Музыка друзей" FontSize="24" FontWeight="SemiBold" />
+            <TextBlock Opacity="0.65" Text="Выберите друга, чтобы открыть его аудио" />
+            <ProgressBar x:Name="LoadingIndicator" IsIndeterminate="True" Height="3" IsVisible="False" />
+        </StackPanel>
+        <ScrollViewer x:Name="scrollView" ScrollChanged="scrollView_ScrollChanged">
+            <ItemsControl x:Name="FriendsItems" />
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

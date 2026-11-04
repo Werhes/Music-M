@@ -1,0 +1,14 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="VK_UI3.Views.Share.ConversationsList">
+    <DockPanel Margin="16">
+        <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,12">
+            <TextBlock Text="Вложения" FontSize="24" FontWeight="SemiBold" />
+            <TextBlock Opacity="0.65" Text="Диалоги с аудиовложениями" />
+            <ProgressBar x:Name="LoadingIndicator" IsIndeterminate="True" Height="3" IsVisible="False" />
+        </StackPanel>
+        <ScrollViewer>
+            <ItemsControl x:Name="ConversationsItems" />
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,25 @@
+﻿<UserControl
+    x:Class="VK_UI3.Controls.Blocks.ListTracks"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:custom="using:VK_UI3.Controls"
+    xmlns:customV="using:VK_UI3.Views.Controls"
+    xmlns:compat="using:VK_UI3.Compat"
+    Margin="0,0,0,0">
+
+    <customV:UniversalControl x:Name="myControl">
+        <customV:UniversalControl.ItemsPanelTemplate>
+            <ItemsPanelTemplate>
+                <compat:WrapGridPanel MaximumRowsOrColumns="3" Orientation="Vertical" />
+            </ItemsPanelTemplate>
+        </customV:UniversalControl.ItemsPanelTemplate>
+        <customV:UniversalControl.ItemTemplate>
+            <DataTemplate>
+                <custom:TrackControl
+                    x:Name="trControl"
+                    MaxWidth="400"
+                    MinWidth="300" />
+            </DataTemplate>
+        </customV:UniversalControl.ItemTemplate>
+    </customV:UniversalControl>
+</UserControl>

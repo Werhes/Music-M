@@ -1,0 +1,132 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:compat="using:VK_UI3.Compat"
+             xmlns:controls="using:VK_UI3.ViewModels.Controls"
+             x:Class="VK_UI3.Controls.ListenTogetherControl"
+             FontFamily="{DynamicResource VKSansDemiBold}">
+
+    <UserControl.Resources>
+        <Style x:Key="ListenTogetherButtonStyle" Selector="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Height" Value="32" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="Margin" Value="0,4" />
+            <Setter Property="FontFamily" Value="{DynamicResource VKSansDemiBold}" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <StackPanel x:Name="ConnectedPanel" IsVisible="False">
+            <StackPanel x:Name="HostSessionsPanel" IsVisible="False">
+                <TextBlock Text="С вами слушают"
+                           FontFamily="{DynamicResource VKSansDemiBold}"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,8" />
+
+                <ItemsControl ItemsSource="{Binding Sessions}" HorizontalAlignment="Center">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="controls:ListenTogetherSession">
+                            <Border BorderThickness="2"
+                                    BorderBrush="White"
+                                    CornerRadius="20"
+                                    Margin="-8,0,0,0"
+                                    Width="40"
+                                    Height="40"
+                                    ToolTip.Tip="{Binding Name}">
+                                <Ellipse Width="36" Height="36">
+                                    <Ellipse.Fill>
+                                        <ImageBrush Source="{Binding AvatarUrl}" />
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+
+            <Button x:Name="OpenLinkButton"
+                    Classes="listenTogetherBtn"
+                    Content="Ссылка на сессию"
+                    Click="OpenLinkButton_Click" />
+
+            <Button x:Name="StopButton"
+                    Classes="listenTogetherBtn"
+                    Click="StopButton_Click" />
+        </StackPanel>
+
+        <StackPanel x:Name="DisconnectedPanel" IsVisible="True">
+            <ProgressBar x:Name="LoadingRing"
+                         IsIndeterminate="True"
+                         IsVisible="False"
+                         HorizontalAlignment="Center"
+                         Width="24"
+                         Height="24"
+                         Margin="0,8" />
+
+            <StackPanel x:Name="ConnectPanel" IsVisible="True">
+                <TextBlock Text="Совместное прослушивание"
+                           FontFamily="{DynamicResource VKSansDemiBold}"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,8" />
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,12">
+                    <compat:SymbolIcon Symbol="DisconnectDrive" />
+                    <TextBlock Text="Не подключено" Margin="8,0,0,0" VerticalAlignment="Center"
+                               FontFamily="{DynamicResource VKSansDemiBold}" />
+                </StackPanel>
+
+                <Button Classes="listenTogetherBtn"
+                        Content="Создать сессию"
+                        Click="StartSessionButton_Click" />
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+                    <TextBox x:Name="SessionIdBox"
+                             Watermark="ID сессии"
+                             Width="180"
+                             HorizontalAlignment="Center"
+                             FontFamily="{DynamicResource VKSansDemiBold}" />
+                    <Button Margin="8,0,0,0"
+                            Height="32"
+                            Width="40"
+                            Click="ConnectButton_Click">
+                        <compat:SymbolIcon Symbol="Play" />
+                    </Button>
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+
+        <Border x:Name="NotificationBorder"
+                IsVisible="False"
+                Background="{DynamicResource SystemAccentColor}"
+                CornerRadius="6"
+                Padding="8"
+                Margin="0,4"
+                HorizontalAlignment="Stretch">
+            <TextBlock x:Name="NotificationText"
+                       TextWrapping="Wrap"
+                       FontSize="11"
+                       Foreground="White"
+                       HorizontalAlignment="Center"
+                       FontFamily="{DynamicResource VKSansDemiBold}" />
+        </Border>
+    </Grid>
+
+    <UserControl.Styles>
+        <Style Selector="Button.listenTogetherBtn">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Height" Value="32" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="Margin" Value="0,4" />
+            <Setter Property="FontFamily" Value="{DynamicResource VKSansDemiBold}" />
+        </Style>
+    </UserControl.Styles>
+</UserControl>

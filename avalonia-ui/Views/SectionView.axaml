@@ -1,0 +1,14 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="VK_UI3.Views.SectionView">
+    <DockPanel Margin="16">
+        <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,12">
+            <TextBlock x:Name="TitleText" FontSize="26" FontWeight="SemiBold" Text="Раздел" />
+            <TextBlock x:Name="SubtitleText" Opacity="0.6" TextWrapping="Wrap" />
+            <ProgressBar x:Name="LoadingIndicator" IsIndeterminate="True" Height="3" IsVisible="False" />
+        </StackPanel>
+        <ScrollViewer x:Name="scrollVIew" ScrollChanged="scrollVIew_ViewChanged">
+            <ItemsControl x:Name="BlocksList" />
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>
